@@ -20,6 +20,9 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -740,7 +743,11 @@
     <script>
         (function () {
             const SUPABASE_URL = 'https://jaeahujmtofxbgrouctd.supabase.co';
-            const SUPABASE_ANON_KEY = 'sb_publishable_9CtIs_HAxe2sbYqSq04OwQ_P61sMbLk';
+            const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9CtIs_HAxe2sbYqSq04OwQ_P61sMbLk';
+
+            const supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
+                ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+                : null;
 
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -826,7 +833,7 @@
                 });
             }
 
-            // Shared 0-5 Star Reviews (Supabase REST API)
+            // Shared 0-5 Star Reviews (Supabase JS Client)
             const starBtns = document.querySelectorAll('.star-btn');
             const ratingInput = document.getElementById('review-rating');
             const ratingText = document.getElementById('selected-rating-text');
@@ -943,30 +950,41 @@
             }
 
             async function fetchSharedReviews() {
-                try {
-                    const endpoint = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/reviews?select=*&order=created_at.desc';
-                    const res = await fetch(endpoint, {
-                        headers: {
-                            'apikey': SUPABASE_ANON_KEY,
-                            'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
-                        }
-                    });
-                    if (!res.ok) throw new Error('Failed to load reviews');
-                    const data = await res.json();
-                    renderReviews(data);
-                } catch (err) {
+                if (!supabaseClient) {
                     if (reviewsList) {
                         reviewsList.innerHTML =
                             '<p class="bg-red-50 border border-red-200 rounded-2xl p-6 text-sm text-red-800">' +
-                            'Could not load shared reviews right now. Make sure the SQL table and public read policy were created in Supabase.' +
+                            'Supabase client failed to load. Check your internet connection or ad blocker.' +
                             '</p>';
                     }
+                    return;
                 }
+
+                const { data, error } = await supabaseClient
+                    .from('reviews')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    if (reviewsList) {
+                        reviewsList.innerHTML =
+                            '<p class="bg-red-50 border border-red-200 rounded-2xl p-6 text-sm text-red-800">' +
+                            'Could not load shared reviews right now: ' + escapeHtml(error.message || 'Check the reviews table and read policy in Supabase.') +
+                            '</p>';
+                    }
+                    return;
+                }
+
+                renderReviews(data);
             }
 
             if (reviewForm) {
                 reviewForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
+                    if (!supabaseClient) {
+                        setStatus('Supabase client did not load.', true);
+                        return;
+                    }
 
                     const nameInput = document.getElementById('reviewer-name');
                     const serviceField = document.getElementById('review-service');
@@ -984,38 +1002,29 @@
                         submitBtn.textContent = 'Posting...';
                     }
 
-                    try {
-                        const endpoint = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/reviews';
-                        const res = await fetch(endpoint, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'apikey': SUPABASE_ANON_KEY,
-                                'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-                                'Prefer': 'return=representation'
-                            },
-                            body: JSON.stringify({
-                                name: name,
-                                service: service,
-                                rating: rating,
-                                description: description
-                            })
-                        });
+                    const { error } = await supabaseClient
+                        .from('reviews')
+                        .insert([{
+                            name: name,
+                            service: service,
+                            rating: rating,
+                            description: description
+                        }]);
 
-                        if (!res.ok) throw new Error('Failed to post review');
-
-                        reviewForm.reset();
-                        setStarSelection(5);
-                        setStatus('Review posted! Everyone visiting the site can now see it.', false);
-                        await fetchSharedReviews();
-                    } catch (err) {
-                        setStatus('Could not post review. Check that the reviews table and insert policy exist in Supabase.', true);
-                    } finally {
-                        if (submitBtn) {
-                            submitBtn.disabled = false;
-                            submitBtn.textContent = 'Post Review';
-                        }
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Post Review';
                     }
+
+                    if (error) {
+                        setStatus('Could not post review: ' + (error.message || 'Check the reviews table and insert policy in Supabase.'), true);
+                        return;
+                    }
+
+                    reviewForm.reset();
+                    setStarSelection(5);
+                    setStatus('Review posted! Everyone visiting the site can now see it.', false);
+                    await fetchSharedReviews();
                 });
             }
 
