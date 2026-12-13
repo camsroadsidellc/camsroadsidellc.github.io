@@ -739,9 +739,8 @@
 
     <script>
         (function () {
-            // Replace these two values with your Supabase project credentials
-            const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-            const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_PUBLIC_KEY';
+            const SUPABASE_URL = 'https://jaeahujmtofxbgrouctd.supabase.co';
+            const SUPABASE_ANON_KEY = 'sb_publishable_9CtIs_HAxe2sbYqSq04OwQ_P61sMbLk';
 
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -837,15 +836,6 @@
             const reviewsList = document.getElementById('reviews-list');
             const avgDisplay = document.getElementById('avg-rating-display');
             const countDisplay = document.getElementById('review-count-display');
-
-            function hasBackendConfig() {
-                return (
-                    SUPABASE_URL &&
-                    SUPABASE_ANON_KEY &&
-                    !SUPABASE_URL.includes('YOUR_SUPABASE_PROJECT_URL') &&
-                    !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY')
-                );
-            }
 
             function setStatus(msg, isError) {
                 if (!statusEl) return;
@@ -953,16 +943,6 @@
             }
 
             async function fetchSharedReviews() {
-                if (!hasBackendConfig()) {
-                    if (reviewsList) {
-                        reviewsList.innerHTML =
-                            '<p class="bg-amber-50 border border-amber-300 rounded-2xl p-6 text-sm text-amber-950">' +
-                            '<strong>Setup needed:</strong> Add your Supabase project URL and anon key in the script to load and share reviews across all visitors.' +
-                            '</p>';
-                    }
-                    return;
-                }
-
                 try {
                     const endpoint = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/reviews?select=*&order=created_at.desc';
                     const res = await fetch(endpoint, {
@@ -978,7 +958,7 @@
                     if (reviewsList) {
                         reviewsList.innerHTML =
                             '<p class="bg-red-50 border border-red-200 rounded-2xl p-6 text-sm text-red-800">' +
-                            'Could not load shared reviews right now. Please check your database connection.' +
+                            'Could not load shared reviews right now. Make sure the SQL table and public read policy were created in Supabase.' +
                             '</p>';
                     }
                 }
@@ -987,10 +967,6 @@
             if (reviewForm) {
                 reviewForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
-                    if (!hasBackendConfig()) {
-                        setStatus('Add your Supabase URL and anon key first so reviews save for everyone.', true);
-                        return;
-                    }
 
                     const nameInput = document.getElementById('reviewer-name');
                     const serviceField = document.getElementById('review-service');
@@ -1033,7 +1009,7 @@
                         setStatus('Review posted! Everyone visiting the site can now see it.', false);
                         await fetchSharedReviews();
                     } catch (err) {
-                        setStatus('Could not post review. Check your Supabase table and policies.', true);
+                        setStatus('Could not post review. Check that the reviews table and insert policy exist in Supabase.', true);
                     } finally {
                         if (submitBtn) {
                             submitBtn.disabled = false;
