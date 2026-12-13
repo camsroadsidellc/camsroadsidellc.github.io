@@ -6,10 +6,13 @@
     <title>Cams Roadside LLC | Mobile Mechanic &amp; Roadside Assistance in Richwood &amp; Central Ohio</title>
     <meta name="description" content="Fast, reliable roadside assistance and mobile mechanic services in Richwood, Union County, and Central Ohio. Jump starts, lockouts, flat tires, fuel delivery, winch-outs/recovery, heavy-duty diesel priming, and mobile repairs. First 10 travel miles FREE!">
 
+    <!-- Browser Tab Icon (Favicon) -->
+    <link rel="icon" type="image/png" href="./logo.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Inter, Oswald, and Cinzel for bold metallic serif logo typography -->
+    <!-- Google Fonts: Inter, Oswald, and Cinzel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -42,7 +45,6 @@
     </script>
 
     <style>
-        /* Custom styles for crisp responsive canvas/logo framing and touch targets */
         .logo-pure-black {
             background-color: #000000;
         }
@@ -71,20 +73,25 @@
     <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between min-h-[5.5rem] py-2 gap-2">
-                <!-- Brand Logo + Custom Logo Upload Trigger -->
+                <!-- Brand Logo -->
                 <div class="flex items-center gap-3 min-w-0">
                     <a href="#" class="flex items-center gap-3 group min-w-0" title="Cams Roadside LLC - Home">
-                        <!-- Crisp High-Resolution Shield Emblem on Pure Black -->
+                        <!-- Logo Container (Loads ./logo.png from GitHub, falls back to built-in shield SVG if missing) -->
                         <div class="brand-logo-slot logo-pure-black relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-slate-800 flex items-center justify-center shadow-lg overflow-hidden group-hover:scale-105 transition-transform flex-shrink-0">
-                            <svg class="w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Shield Logo">
+                            <img
+                                src="./logo.png"
+                                alt="Cams Roadside LLC Logo"
+                                class="w-full h-full object-contain p-1"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <!-- Built-in Fallback Shield SVG -->
+                            <svg class="hidden w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Shield Logo">
                                 <defs>
-                                    <!-- Pure black backdrop -->
                                     <linearGradient id="hdrShieldFill" x1="200" y1="56" x2="200" y2="338" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#141416"/>
                                         <stop offset="55%" stop-color="#09090b"/>
                                         <stop offset="100%" stop-color="#020203"/>
                                     </linearGradient>
-                                    <!-- Metallic silver/chrome gradient -->
                                     <linearGradient id="hdrChrome" x1="50" y1="50" x2="350" y2="340" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#f8fafc"/>
                                         <stop offset="22%" stop-color="#94a3b8"/>
@@ -92,7 +99,6 @@
                                         <stop offset="72%" stop-color="#64748b"/>
                                         <stop offset="100%" stop-color="#e2e8f0"/>
                                     </linearGradient>
-                                    <!-- Rich roadside orange gradient -->
                                     <linearGradient id="hdrOrange" x1="60" y1="150" x2="340" y2="320" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#fb923c"/>
                                         <stop offset="55%" stop-color="#f97316"/>
@@ -100,59 +106,15 @@
                                     </linearGradient>
                                 </defs>
                                 <rect width="400" height="400" fill="#000000"/>
-                                <!-- Metallic Chrome Outer Shield -->
                                 <path d="M200 54 C142 54 96 68 62 88 L86 116 L86 176 C86 246 134 298 200 338 C266 298 314 246 314 176 L314 116 L338 88 C304 68 258 54 200 54 Z" fill="url(#hdrChrome)"/>
-                                <!-- Inner Dark Shield Body -->
                                 <path d="M200 64 C148 64 105 77 75 94 L95 119 L95 176 C95 240 139 289 200 326 C261 289 305 240 305 176 L305 119 L325 94 C295 77 252 64 200 64 Z" fill="url(#hdrShieldFill)" stroke="#1e293b" stroke-width="2"/>
-                                <!-- Front-Facing Muscle / Truck Silhouette & Blower/Intake -->
-                                <path d="M134 156 L144 102 C147 90 156 84 168 83 L232 83 C244 84 253 90 256 102 L266 156 Z" fill="#09090b" stroke="url(#hdrChrome)" stroke-width="4.5"/>
-                                <!-- Windshield & Cabin Glass Highlight -->
-                                <path d="M150 106 C152 97 159 92 169 91 L231 91 C241 92 248 97 250 106 L243 134 L157 134 Z" fill="#18181b" stroke="#cbd5e1" stroke-width="2"/>
-                                <path d="M162 96 L184 96 L174 129 L157 129 Z" fill="#ffffff" opacity="0.22"/>
-                                <!-- Side Mirrors -->
-                                <path d="M139 124 L123 127 L125 137 L141 136 Z" fill="url(#hdrChrome)"/>
-                                <path d="M261 124 L277 127 L275 137 L259 136 Z" fill="url(#hdrChrome)"/>
-                                <!-- Blower / Supercharger Intake Scoop -->
-                                <rect x="176" y="114" width="48" height="28" rx="5" fill="#09090b" stroke="url(#hdrChrome)" stroke-width="3.5"/>
-                                <rect x="182" y="120" width="36" height="16" rx="2" fill="url(#hdrOrange)"/>
-                                <circle cx="191" cy="128" r="3.5" fill="#09090b"/>
-                                <circle cx="200" cy="128" r="3.5" fill="#09090b"/>
-                                <circle cx="209" cy="128" r="3.5" fill="#09090b"/>
-                                <!-- Lower Grille & Headlights -->
-                                <path d="M132 156 L268 156 L262 174 L138 174 Z" fill="#09090b" stroke="url(#hdrChrome)" stroke-width="3"/>
-                                <polygon points="141,159 165,159 162,170 144,170" fill="url(#hdrOrange)"/>
-                                <polygon points="235,159 259,159 256,170 238,170" fill="url(#hdrOrange)"/>
-                                <rect x="172" y="160" width="56" height="10" rx="2" fill="#27272a" stroke="#94a3b8" stroke-width="1.5"/>
-
-                                <!-- Top Horizontal Tapered Accent Bar -->
                                 <polygon points="48,179 352,179 332,186 68,186" fill="url(#hdrOrange)"/>
-
-                                <!-- Bold Metallic Silver Serif Text with Orange Drop Shadow -->
                                 <g transform="translate(200, 214)" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="31" letter-spacing="1.2">
                                     <text x="0" y="3.5" fill="#ea580c">CAMS ROADSIDE LLC</text>
                                     <text x="0" y="0" fill="url(#hdrChrome)" stroke="#09090b" stroke-width="1.2" paint-order="stroke fill">CAMS ROADSIDE LLC</text>
                                 </g>
-
-                                <!-- Bottom Horizontal Tapered Accent Bar -->
                                 <polygon points="68,223 332,223 352,230 48,230" fill="url(#hdrOrange)"/>
-
-                                <!-- Slogan Text in Orange -->
-                                <text x="200" y="246" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
-                                <text x="200" y="261" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="13" letter-spacing="0.8">WE WILL BE THERE ANYTIME</text>
-
-                                <!-- Lower Shield Road-Stripe Chevrons & Star Emblem -->
-                                <g fill="url(#hdrOrange)">
-                                    <!-- Outer left & right chevrons -->
-                                    <polygon points="122,265 137,265 153,283 139,289"/>
-                                    <polygon points="278,265 263,265 247,283 261,289"/>
-                                    <!-- Inner left & right road-stripe bars -->
-                                    <polygon points="146,265 159,265 170,287 158,294"/>
-                                    <polygon points="254,265 241,265 230,287 242,294"/>
-                                    <!-- Center star emblem -->
-                                    <polygon points="200,264 205,277 219,275 208,284 215,297 200,289 185,297 192,284 181,275 195,277"/>
-                                    <!-- Bottom shield point accent -->
-                                    <polygon points="184,302 216,302 200,320"/>
-                                </g>
+                                <text x="200" y="248" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
                             </svg>
                         </div>
 
@@ -165,13 +127,6 @@
                             </span>
                         </div>
                     </a>
-
-                    <!-- Live Custom Image Upload Trigger -->
-                    <button type="button" class="trigger-logo-upload hidden md:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 border border-slate-700 px-2.5 py-2 rounded-lg transition flex-shrink-0" title="Upload a custom image file to replace the logo live">
-                        <i class="fa-solid fa-upload text-amber-400"></i>
-                        <span>Upload Logo</span>
-                    </button>
-                    <input type="file" id="custom-logo-input" accept="image/*" class="hidden">
                 </div>
 
                 <!-- Desktop Navigation -->
@@ -211,10 +166,6 @@
             <a href="#pricing" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Rates &amp; Estimator</a>
             <a href="#service-area" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Central Ohio Service Area</a>
             <a href="#request-help" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold bg-slate-900 text-amber-400 border border-slate-800">Dispatch &amp; Scheduling Form</a>
-            <button type="button" class="trigger-logo-upload w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-300 hover:bg-slate-900 hover:text-amber-400 flex items-center gap-2">
-                <i class="fa-solid fa-upload text-amber-400"></i>
-                <span>Upload Custom Logo Image</span>
-            </button>
         </div>
     </header>
 
@@ -274,7 +225,14 @@
                 <div class="lg:col-span-5">
                     <div class="logo-pure-black border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl">
                         <div class="brand-logo-slot logo-pure-black w-full max-w-[340px] aspect-square mx-auto rounded-2xl flex items-center justify-center overflow-hidden">
-                            <svg class="w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Official Shield Badge">
+                            <img
+                                src="./logo.png"
+                                alt="Cams Roadside LLC Official Logo"
+                                class="w-full h-full object-contain p-2"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <!-- Built-in Fallback Shield SVG -->
+                            <svg class="hidden w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Official Shield Badge">
                                 <defs>
                                     <linearGradient id="heroShieldFill" x1="200" y1="54" x2="200" y2="338" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#141416"/>
@@ -295,65 +253,21 @@
                                     </linearGradient>
                                 </defs>
                                 <rect width="400" height="400" fill="#000000"/>
-                                <!-- Outer Chrome Shield -->
                                 <path d="M200 54 C142 54 96 68 62 88 L86 116 L86 176 C86 246 134 298 200 338 C266 298 314 246 314 176 L314 116 L338 88 C304 68 258 54 200 54 Z" fill="url(#heroChrome)"/>
-                                <!-- Dark Shield Interior -->
                                 <path d="M200 64 C148 64 105 77 75 94 L95 119 L95 176 C95 240 139 289 200 326 C261 289 305 240 305 176 L305 119 L325 94 C295 77 252 64 200 64 Z" fill="url(#heroShieldFill)" stroke="#1e293b" stroke-width="2"/>
-                                <!-- Front-Facing Muscle / Truck Grille & Blower/Intake -->
-                                <path d="M134 156 L144 102 C147 90 156 84 168 83 L232 83 C244 84 253 90 256 102 L266 156 Z" fill="#09090b" stroke="url(#heroChrome)" stroke-width="4.5"/>
-                                <path d="M150 106 C152 97 159 92 169 91 L231 91 C241 92 248 97 250 106 L243 134 L157 134 Z" fill="#18181b" stroke="#cbd5e1" stroke-width="2"/>
-                                <path d="M162 96 L184 96 L174 129 L157 129 Z" fill="#ffffff" opacity="0.22"/>
-                                <path d="M139 124 L123 127 L125 137 L141 136 Z" fill="url(#heroChrome)"/>
-                                <path d="M261 124 L277 127 L275 137 L259 136 Z" fill="url(#heroChrome)"/>
-                                <rect x="176" y="114" width="48" height="28" rx="5" fill="#09090b" stroke="url(#heroChrome)" stroke-width="3.5"/>
-                                <rect x="182" y="120" width="36" height="16" rx="2" fill="url(#heroOrange)"/>
-                                <circle cx="191" cy="128" r="3.5" fill="#09090b"/>
-                                <circle cx="200" cy="128" r="3.5" fill="#09090b"/>
-                                <circle cx="209" cy="128" r="3.5" fill="#09090b"/>
-                                <path d="M132 156 L268 156 L262 174 L138 174 Z" fill="#09090b" stroke="url(#heroChrome)" stroke-width="3"/>
-                                <polygon points="141,159 165,159 162,170 144,170" fill="url(#heroOrange)"/>
-                                <polygon points="235,159 259,159 256,170 238,170" fill="url(#heroOrange)"/>
-                                <rect x="172" y="160" width="56" height="10" rx="2" fill="#27272a" stroke="#94a3b8" stroke-width="1.5"/>
-
-                                <!-- Top Accent Bar -->
                                 <polygon points="48,179 352,179 332,186 68,186" fill="url(#heroOrange)"/>
-
-                                <!-- Bold Metallic Silver Serif Text with Orange Drop Shadow -->
                                 <g transform="translate(200, 214)" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="31" letter-spacing="1.2">
                                     <text x="0" y="3.5" fill="#ea580c">CAMS ROADSIDE LLC</text>
                                     <text x="0" y="0" fill="url(#heroChrome)" stroke="#09090b" stroke-width="1.2" paint-order="stroke fill">CAMS ROADSIDE LLC</text>
                                 </g>
-
-                                <!-- Bottom Accent Bar -->
                                 <polygon points="68,223 332,223 352,230 48,230" fill="url(#heroOrange)"/>
-
-                                <!-- Slogan Text -->
-                                <text x="200" y="246" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
-                                <text x="200" y="261" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="13" letter-spacing="0.8">WE WILL BE THERE ANYTIME</text>
-
-                                <!-- Lower Shield Chevrons & Star Emblem -->
-                                <g fill="url(#heroOrange)">
-                                    <polygon points="122,265 137,265 153,283 139,289"/>
-                                    <polygon points="278,265 263,265 247,283 261,289"/>
-                                    <polygon points="146,265 159,265 170,287 158,294"/>
-                                    <polygon points="254,265 241,265 230,287 242,294"/>
-                                    <polygon points="200,264 205,277 219,275 208,284 215,297 200,289 185,297 192,284 181,275 195,277"/>
-                                    <polygon points="184,302 216,302 200,320"/>
-                                </g>
+                                <text x="200" y="248" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
                             </svg>
                         </div>
 
-                        <div class="mt-4 pt-4 border-t border-slate-900 flex flex-wrap items-center justify-between gap-2">
-                            <span id="logo-status-label" class="text-xs text-slate-400">Official Cams Roadside LLC Emblem</span>
-                            <div class="flex items-center gap-3">
-                                <button type="button" class="trigger-logo-upload inline-flex items-center gap-1.5 text-xs font-bold text-orange-400 hover:text-amber-300 transition">
-                                    <i class="fa-solid fa-image"></i>
-                                    <span>Upload Custom File</span>
-                                </button>
-                                <button type="button" id="reset-logo-btn" class="hidden text-xs font-semibold text-slate-400 hover:text-white underline">
-                                    Reset Logo
-                                </button>
-                            </div>
+                        <div class="mt-4 pt-4 border-t border-slate-900 flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-slate-400">Official Cams Roadside LLC Emblem</span>
+                            <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-shield-halved mr-1"></i>24/7 Dispatch</span>
                         </div>
                     </div>
                 </div>
@@ -408,7 +322,7 @@
                         </div>
                         <h4 class="text-xl font-bold text-slate-900 mb-2">Vehicle Lockouts</h4>
                         <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                            Keys locked inside your car, pickup, or van? Careful, non-destructive entry to get you back inside quickly.
+                            Damage-free vehicle entry when your keys are locked inside your car, pickup, or work truck.
                         </p>
                         <a href="#request-help" data-service="Vehicle Lockouts" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                             Request Lockout Help <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
@@ -419,12 +333,12 @@
                         <div class="w-12 h-12 rounded-xl bg-black text-orange-400 flex items-center justify-center text-xl mb-4">
                             <i class="fa-solid fa-compact-disc"></i>
                         </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Flat Tires</h4>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Flat Tire Changes</h4>
                         <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                            Roadside flat tire changes, spare installation, lug nut torque check, and air pressure support.
+                            Roadside spare tire installation, lug nut torque check, and tire inflation so you can get safely back on the road.
                         </p>
-                        <a href="#request-help" data-service="Flat Tires" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
-                            Request Tire Change <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                        <a href="#request-help" data-service="Flat Tire Changes" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            Request Tire Help <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                         </a>
                     </div>
 
@@ -432,11 +346,11 @@
                         <div class="w-12 h-12 rounded-xl bg-black text-orange-400 flex items-center justify-center text-xl mb-4">
                             <i class="fa-solid fa-gas-pump"></i>
                         </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Fuel Delivery</h4>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Emergency Fuel Delivery</h4>
                         <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                            Out of gas or diesel on the road? We deliver fuel directly to your location so you can get moving again.
+                            Out of gas or diesel? We bring emergency fuel directly to your stranded location anywhere in our service area.
                         </p>
-                        <a href="#request-help" data-service="Fuel Delivery" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                        <a href="#request-help" data-service="Emergency Fuel Delivery" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                             Request Fuel Delivery <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                         </a>
                     </div>
@@ -447,7 +361,7 @@
                         </div>
                         <h4 class="text-xl font-bold text-slate-900 mb-2">Winch-Outs &amp; Recovery</h4>
                         <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                            Recovery from ditches, mud, snow, or soft shoulders for cars and light trucks. <strong class="text-slate-800">No heavy towing.</strong>
+                            Stuck in mud, snow, gravel, or a ditch? Light/medium winch-out recovery to get you pulled back onto solid ground.
                         </p>
                         <a href="#request-help" data-service="Winch-Outs & Recovery" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                             Request Winch-Out <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
@@ -456,11 +370,11 @@
 
                     <div class="bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-2xl p-6 transition">
                         <div class="w-12 h-12 rounded-xl bg-black text-orange-400 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-oil-can"></i>
+                            <i class="fa-solid fa-truck-moving"></i>
                         </div>
                         <h4 class="text-xl font-bold text-slate-900 mb-2">Heavy-Duty Diesel Priming</h4>
                         <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                            Fuel system bleeding and priming for heavy-duty diesel trucks and equipment after filter changes or run-outs.
+                            Air-locked fuel lines or run-dry diesel systems primed on-site for semi-trucks, box trucks, and farm/work rigs.
                         </p>
                         <a href="#request-help" data-service="Heavy-Duty Diesel Priming" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                             Request Diesel Priming <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
@@ -469,74 +383,66 @@
                 </div>
             </div>
 
-            <!-- Mobile Mechanic Repair -->
+            <!-- Mobile Mechanic Repairs -->
             <div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-8 border-b-2 border-slate-100">
                     <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-xl bg-black text-orange-400 flex items-center justify-center font-bold">
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span class="w-10 h-10 rounded-xl bg-slate-900 text-orange-400 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-wrench"></i>
                         </span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 uppercase">Mobile Mechanic Repair</h3>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 uppercase">Mobile Mechanic Repairs</h3>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-full w-fit">
-                        <i class="fa-solid fa-house-circle-check"></i> First 10 Travel Miles FREE
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-slate-900 text-amber-400 px-3 py-1.5 rounded-full w-fit">
+                        <i class="fa-solid fa-screwdriver-wrench"></i> Honest Hourly Labor: $30/hr Minor &bull; $70/hr Major
                     </span>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-8">
-                    <!-- Minor Repairs: $30/hr -->
-                    <div class="bg-slate-950 text-white rounded-3xl p-7 sm:p-8 border border-slate-800 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-4 mb-4">
-                                <span class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider">
-                                    Minor Repairs
-                                </span>
-                                <div class="text-right">
-                                    <span class="font-display text-4xl font-bold text-orange-400">$30</span>
-                                    <span class="text-slate-400 text-sm font-semibold">/hr</span>
-                                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-2xl p-6 transition">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-black text-amber-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-bolt"></i>
                             </div>
-                            <h4 class="text-2xl font-bold mb-3">Diagnostics, Maintenance &amp; Light Repairs</h4>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                                Convenient mobile repairs and routine maintenance at your home or workplace at $30/hour.
-                            </p>
-                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 mb-7">
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>OBD2 Diagnostics &amp; Code Scans</span></li>
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>Spark Plugs &amp; Ignition Coils</span></li>
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>Serpentine Belts &amp; Hoses</span></li>
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>Batteries, Filters &amp; Fluids</span></li>
-                            </ul>
+                            <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Minor &bull; $30/hr</span>
                         </div>
-                        <a href="#request-help" data-service="Minor Mobile Repair ($30/hr)" data-line="scheduling" class="quick-select-service w-full text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-3.5 px-6 rounded-xl transition">
-                            Schedule Minor Repair ($30/hr)
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Batteries, Alternators &amp; Starters</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            On-site battery replacement, alternator swaps, starter installations, and serpentine belts in your driveway or parking lot.
+                        </p>
+                        <a href="#request-help" data-service="Batteries, Alternators & Starters" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            Schedule Repair <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                         </a>
                     </div>
 
-                    <!-- Major Repairs: $70/hr -->
-                    <div class="bg-slate-950 text-white rounded-3xl p-7 sm:p-8 border border-slate-800 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-4 mb-4">
-                                <span class="px-3.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 font-extrabold text-xs uppercase tracking-wider">
-                                    Major Repairs
-                                </span>
-                                <div class="text-right">
-                                    <span class="font-display text-4xl font-bold text-orange-400">$70</span>
-                                    <span class="text-slate-400 text-sm font-semibold">/hr</span>
-                                </div>
+                    <div class="bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-2xl p-6 transition">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-black text-amber-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-circle-dot"></i>
                             </div>
-                            <h4 class="text-2xl font-bold mb-3">Major Mechanical &amp; Component Repairs</h4>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                                Heavier mechanical replacements and electrical repairs performed on-site at $70/hour.
-                            </p>
-                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200 mb-7">
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>Alternators &amp; Starters</span></li>
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>Fuel Pumps &amp; Brakes</span></li>
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>Suspension &amp; Steering Parts</span></li>
-                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-orange-400"></i><span>Electrical &amp; No-Start Repair</span></li>
-                            </ul>
+                            <span class="text-xs font-extrabold uppercase bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">Major &bull; $70/hr</span>
                         </div>
-                        <a href="#request-help" data-service="Major Mobile Repair ($70/hr)" data-line="scheduling" class="quick-select-service w-full text-center bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold py-3.5 px-6 rounded-xl transition">
-                            Schedule Major Repair ($70/hr)
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Brakes, Rotors &amp; Suspension</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Brake pad and rotor replacements, calipers, wheel bearings, shocks, struts, and steering components at your home.
+                        </p>
+                        <a href="#request-help" data-service="Brakes, Rotors & Suspension" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            Schedule Brake/Suspension <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-2xl p-6 transition">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-black text-amber-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-laptop-medical"></i>
+                            </div>
+                            <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Minor &bull; $30/hr</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Diagnostics &amp; Tune-Ups</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Check engine light scanning, no-start troubleshooting, sensors, spark plugs, ignition coils, and preventative maintenance.
+                        </p>
+                        <a href="#request-help" data-service="Diagnostics & Tune-Ups" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            Schedule Diagnostics <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                         </a>
                     </div>
                 </div>
@@ -544,127 +450,110 @@
         </div>
     </section>
 
-    <!-- Interactive Labor & Travel Estimator -->
-    <section id="pricing" class="py-16 sm:py-20 bg-slate-100 border-y border-slate-200">
+    <!-- Rates & Interactive Cost Estimator -->
+    <section id="pricing" class="py-16 sm:py-20 bg-slate-950 text-white border-y border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-orange-600 font-bold uppercase tracking-wider text-sm">Upfront Rates &bull; First 10 Miles FREE</span>
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 uppercase mt-2">
-                    Interactive Labor &amp; Travel Estimator
+                <span class="text-amber-400 font-bold uppercase tracking-wider text-sm">Transparent Pricing</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase mt-2">
+                    Straightforward Rates &amp; Trip Estimator
                 </h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    Estimate minor ($30/hr) or major ($70/hr) mobile repairs or roadside callouts with your <strong class="text-slate-900">first 10 travel miles FREE</strong> from Richwood, OH.
+                <p class="text-slate-400 mt-3 text-base sm:text-lg">
+                    No hidden shop markups. Your first 10 travel miles from Richwood, OH are always FREE.
                 </p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Rate Cards -->
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl flex-shrink-0">
-                                <i class="fa-solid fa-route"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-slate-900">First 10 Travel Miles FREE</h3>
-                                <p class="text-sm text-slate-600 mt-0.5">
-                                    $0 travel fee within 10 miles of Richwood, OH; $1.50/mile after 10 miles.
-                                </p>
-                            </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Travel Policy</span>
+                            <span class="text-2xl font-display font-bold text-emerald-400">FIRST 10 MILES FREE</span>
                         </div>
+                        <p class="text-slate-300 text-sm mt-2">
+                            Covers Richwood and nearby surrounding roads at zero mileage charge. Beyond 10 miles is just <strong>$2.00 per extra mile</strong>.
+                        </p>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Minor Mobile Repairs</h3>
-                            <p class="text-sm text-slate-600">Diagnostics, spark plugs, belts, hoses, batteries</p>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Minor Mobile Repairs</span>
+                            <span class="text-3xl font-display font-bold text-white">$30<span class="text-base text-slate-400">/hr</span></span>
                         </div>
-                        <span class="font-display text-2xl font-bold text-orange-600">$30/hr</span>
+                        <p class="text-slate-300 text-sm mt-2">
+                            Diagnostics, batteries, belts, sensors, spark plugs, fluid top-offs, and light mechanical fixes.
+                        </p>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Major Mobile Repairs</h3>
-                            <p class="text-sm text-slate-600">Alternators, starters, fuel pumps, brakes, suspension</p>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Major Mobile Repairs</span>
+                            <span class="text-3xl font-display font-bold text-white">$70<span class="text-base text-slate-400">/hr</span></span>
                         </div>
-                        <span class="font-display text-2xl font-bold text-orange-600">$70/hr</span>
+                        <p class="text-slate-300 text-sm mt-2">
+                            Brakes, rotors, calipers, suspension parts, wheel hubs, starters, alternators, and heavy mechanical work.
+                        </p>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 bg-slate-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Live Calculator</span>
-                            <h3 class="font-display text-2xl font-bold uppercase">Labor &amp; Travel Cost Estimator</h3>
-                        </div>
-                        <i class="fa-solid fa-calculator text-2xl text-orange-400"></i>
-                    </div>
+                <!-- Right Interactive Estimator -->
+                <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <h3 class="font-display text-2xl font-bold uppercase text-amber-400 mb-6">
+                        <i class="fa-solid fa-calculator mr-2"></i>Estimate Your Labor &amp; Travel
+                    </h3>
 
                     <div class="space-y-6">
+                        <!-- Service Type Selector -->
                         <div>
-                            <label for="calc-service-type" class="block text-sm font-semibold text-slate-300 mb-2">
-                                1. Select Service or Repair Rate
-                            </label>
-                            <select id="calc-service-type" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3.5 focus:outline-none focus:border-amber-400 font-medium">
-                                <option value="minor" data-rate="30" data-unit="hour">Minor Mobile Repair ($30/hr)</option>
-                                <option value="major" data-rate="70" data-unit="hour">Major Mobile Repair ($70/hr)</option>
-                                <option value="roadside_std" data-rate="50" data-unit="flat">Standard Roadside Assistance ($50 Base — Jump Start, Lockout, Tire, Fuel)</option>
-                                <option value="roadside_rec" data-rate="75" data-unit="flat">Winch-Out / Recovery or Heavy Diesel Priming ($75 Base)</option>
-                            </select>
-                        </div>
-
-                        <div id="calc-hours-wrapper">
-                            <div class="flex items-center justify-between mb-2">
-                                <label for="calc-hours" class="text-sm font-semibold text-slate-300">
-                                    2. Estimated Labor Hours
-                                </label>
-                                <span id="calc-hours-display" class="text-orange-400 font-bold text-sm bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg">1.5 Hours</span>
-                            </div>
-                            <input type="range" id="calc-hours" min="1" max="8" step="0.5" value="1.5" class="w-full accent-amber-400 cursor-pointer h-2.5 bg-slate-800 rounded-lg">
-                            <div class="flex justify-between text-xs text-slate-400 mt-1">
-                                <span>1 hr</span>
-                                <span>4 hrs</span>
-                                <span>8 hrs</span>
+                            <label class="block text-sm font-bold text-slate-300 mb-2">1. Select Service Type</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button type="button" data-rate="65" data-mode="flat" class="est-type-btn active bg-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-sm border border-amber-400 transition">
+                                    Roadside Call ($65+)
+                                </button>
+                                <button type="button" data-rate="30" data-mode="hourly" class="est-type-btn bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm border border-slate-700 hover:border-amber-400 transition">
+                                    Minor Repair ($30/hr)
+                                </button>
+                                <button type="button" data-rate="70" data-mode="hourly" class="est-type-btn bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm border border-slate-700 hover:border-amber-400 transition">
+                                    Major Repair ($70/hr)
+                                </button>
                             </div>
                         </div>
 
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <label for="calc-miles" class="text-sm font-semibold text-slate-300">
-                                    3. Distance from Richwood, OH (First 10 Miles FREE)
-                                </label>
-                                <span id="calc-miles-display" class="text-emerald-400 font-bold text-sm bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg">8 Miles (FREE!)</span>
+                        <!-- Hours Slider (for hourly repairs) -->
+                        <div id="hours-control" class="hidden">
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-slate-300">2. Estimated Labor Hours</span>
+                                <span class="text-amber-400"><span id="hours-val">1.5</span> hrs</span>
                             </div>
-                            <input type="range" id="calc-miles" min="1" max="45" step="1" value="8" class="w-full accent-amber-400 cursor-pointer h-2.5 bg-slate-800 rounded-lg">
-                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <input type="range" id="hours-slider" min="1" max="8" step="0.5" value="1.5" class="w-full accent-amber-400 cursor-pointer">
+                        </div>
+
+                        <!-- Distance Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-slate-300">Distance from Richwood, OH</span>
+                                <span class="text-emerald-400"><span id="miles-val">8</span> miles <span id="free-badge" class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full ml-1">FREE Travel</span></span>
+                            </div>
+                            <input type="range" id="miles-slider" min="1" max="45" step="1" value="8" class="w-full accent-amber-400 cursor-pointer">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
                                 <span>1 mi</span>
-                                <span class="text-emerald-400 font-semibold">10 mi FREE</span>
-                                <span>25 mi</span>
+                                <span>10 mi (Free Cutoff)</span>
                                 <span>45 mi</span>
                             </div>
                         </div>
 
-                        <div class="bg-black border border-slate-800 rounded-2xl p-5 space-y-3">
-                            <div class="flex justify-between text-sm text-slate-300">
-                                <span id="est-service-label">Labor Estimate (1.5 hrs @ $30/hr):</span>
-                                <span id="est-service-cost" class="font-bold text-white">$45.00</span>
+                        <!-- Estimate Total Output -->
+                        <div class="bg-black border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-slate-400 block">Estimated Service + Travel Total</span>
+                                <span id="est-total" class="font-display text-4xl font-bold text-amber-400">$65.00</span>
+                                <span id="est-breakdown" class="text-xs text-slate-400 block mt-1">Base roadside call ($65) + $0 travel (within 10 free miles)</span>
                             </div>
-                            <div class="flex justify-between text-sm text-slate-300">
-                                <span id="est-travel-label">Travel Fee (8 miles — First 10 FREE):</span>
-                                <span id="est-travel-cost" class="font-bold text-emerald-400">$0.00 (FREE)</span>
-                            </div>
-                            <div class="border-t border-slate-800 pt-3 flex items-center justify-between">
-                                <div>
-                                    <span class="text-xs uppercase tracking-wider text-slate-400 block">Estimated Total</span>
-                                    <span class="text-[11px] text-slate-500">*Excludes parts or fuel if required</span>
-                                </div>
-                                <span id="est-total-cost" class="font-display text-3xl sm:text-4xl font-bold text-orange-400">$45.00</span>
-                            </div>
+                            <a href="#request-help" class="inline-flex items-center justify-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-3 rounded-xl text-sm transition flex-shrink-0">
+                                Book / Dispatch Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
                         </div>
-
-                        <button type="button" id="apply-estimate-btn" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-4 px-5 rounded-xl transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>Use This Estimate in Request Form</span>
-                        </button>
                     </div>
                 </div>
             </div>
@@ -674,519 +563,252 @@
     <!-- Service Area Section -->
     <section id="service-area" class="py-16 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto text-center space-y-6">
-                <span class="text-orange-600 font-bold uppercase tracking-wider text-sm">Local Coverage</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 uppercase">
-                    Richwood, Union County &amp; Central Ohio
-                </h2>
-                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                    Based in <strong class="text-slate-900">Richwood, Ohio</strong>, Cams Roadside LLC serves Union County and neighboring Central Ohio communities—including Marysville, Prospect, Magnetic Springs, Raymond, Broadway, Marion, Green Camp, Delaware, Ostrander, and Plain City—with the <strong class="text-slate-900">first 10 travel miles FREE</strong>.
-                </p>
-                <div class="flex flex-wrap justify-center gap-2.5 pt-2 text-sm font-semibold text-slate-800">
-                    <span class="bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl"><i class="fa-solid fa-location-dot text-orange-500 mr-1.5"></i>Richwood, OH</span>
-                    <span class="bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl"><i class="fa-solid fa-location-dot text-orange-500 mr-1.5"></i>Marysville</span>
-                    <span class="bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl"><i class="fa-solid fa-location-dot text-orange-500 mr-1.5"></i>Prospect</span>
-                    <span class="bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl"><i class="fa-solid fa-location-dot text-orange-500 mr-1.5"></i>Marion</span>
-                    <span class="bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl"><i class="fa-solid fa-location-dot text-orange-500 mr-1.5"></i>Delaware</span>
-                    <span class="bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl"><i class="fa-solid fa-location-dot text-orange-500 mr-1.5"></i>Plain City &amp; US-33</span>
+            <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-xl">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-orange-400 font-bold uppercase tracking-wider text-sm"><i class="fa-solid fa-location-dot mr-1.5"></i>Coverage Zone</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase">
+                            Based in Richwood, Serving All of Central Ohio
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed">
+                            Whether you're broken down on US-33, SR-31, SR-4, SR-47, or parked at home or work, we dispatch directly to your location across Union County and neighboring Central Ohio communities.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="bg-slate-800 border border-slate-700 text-amber-400 text-xs font-bold px-3 py-1.5 rounded-full">Richwood (Home Base)</span>
+                            <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full">Marysville</span>
+                            <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full">Marion</span>
+                            <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full">Delaware</span>
+                            <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full">Prospect</span>
+                            <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full">Magnetic Springs</span>
+                            <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full">LaRue</span>
+                            <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full">Plain City &amp; Dublin</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-black border border-slate-800 rounded-2xl p-6 space-y-4">
+                        <h3 class="font-display text-xl font-bold uppercase text-amber-400">Direct Dispatch Lines</h3>
+                        <a href="tel:9375975650" class="flex items-center justify-between bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold p-4 rounded-xl transition">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider opacity-85">Emergency Roadside</span>
+                                <span class="text-lg">(937) 597-5650</span>
+                            </div>
+                            <i class="fa-solid fa-phone-volume text-xl"></i>
+                        </a>
+                        <a href="tel:9375075609" class="flex items-center justify-between bg-slate-800 hover:bg-slate-700 text-white font-bold p-4 rounded-xl border border-slate-700 transition">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider text-orange-400">Scheduling &amp; Repairs</span>
+                                <span class="text-lg">(937) 507-5609</span>
+                            </div>
+                            <i class="fa-solid fa-calendar-check text-xl text-orange-400"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Smart Dispatch / Scheduling Request Form -->
-    <section id="request-help" class="py-16 sm:py-20 bg-black text-white border-t border-slate-900">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Request Help / Quick Dispatch Form -->
+    <section id="request-help" class="py-16 sm:py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <span class="text-orange-400 font-bold uppercase tracking-wider text-sm">Smart Routing</span>
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase mt-2">
-                    Dispatch &amp; Scheduling Request
+                <span class="text-orange-600 font-bold uppercase tracking-wider text-sm">Fast Dispatch</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 uppercase mt-1">
+                    Request Roadside Assistance or Repair
                 </h2>
-                <p class="text-slate-300 mt-3 text-base">
-                    Emergency Dispatch: <a href="tel:9375975650" class="text-amber-400 font-bold underline">(937) 597-5650</a> &bull;
-                    Scheduling &amp; Appointments: <a href="tel:9375075609" class="text-orange-400 font-bold underline">(937) 507-5609</a>
+                <p class="text-slate-600 mt-2">
+                    Fill out your details below to generate an instant text message directly to dispatch, or call us right away.
                 </p>
             </div>
 
-            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-                <form id="dispatch-form" class="space-y-6">
-                    <!-- Smart Line Routing Toggle -->
+            <form id="dispatch-form" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+                <div class="grid sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-semibold text-slate-300 mb-2.5">
-                            1. Are You Requesting Immediate Emergency Help or a Scheduled Appointment?
-                        </label>
-                        <div class="grid sm:grid-cols-2 gap-3.5">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="request-line" value="emergency" class="peer sr-only" checked>
-                                <div class="p-4 rounded-2xl bg-slate-900 border-2 border-slate-800 peer-checked:border-amber-400 transition">
-                                    <div class="font-bold text-white flex items-center gap-2">
-                                        <i class="fa-solid fa-bolt text-amber-400"></i>
-                                        <span>Immediate Emergency</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Routes call &amp; text to <strong class="text-amber-400">(937) 597-5650</strong></p>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="request-line" value="scheduling" class="peer sr-only">
-                                <div class="p-4 rounded-2xl bg-slate-900 border-2 border-slate-800 peer-checked:border-orange-400 transition">
-                                    <div class="font-bold text-white flex items-center gap-2">
-                                        <i class="fa-solid fa-calendar-check text-orange-400"></i>
-                                        <span>Scheduled Appointment</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Routes call &amp; text to <strong class="text-orange-400">(937) 507-5609</strong></p>
-                                </div>
-                            </label>
-                        </div>
+                        <label for="cust-name" class="block text-sm font-bold text-slate-700 mb-1">Your Name *</label>
+                        <input type="text" id="cust-name" required placeholder="John Doe" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-orange-500 focus:outline-none">
                     </div>
-
-                    <div class="grid sm:grid-cols-2 gap-6">
-                        <div>
-                            <label for="cust-name" class="block text-sm font-semibold text-slate-300 mb-2">Your Name *</label>
-                            <input type="text" id="cust-name" required placeholder="Full name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
-                        </div>
-                        <div>
-                            <label for="cust-phone" class="block text-sm font-semibold text-slate-300 mb-2">Your Phone Number *</label>
-                            <input type="tel" id="cust-phone" required placeholder="(937) 555-0140" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
-                        </div>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-6">
-                        <div>
-                            <label for="cust-vehicle" class="block text-sm font-semibold text-slate-300 mb-2">Vehicle Year, Make &amp; Model *</label>
-                            <input type="text" id="cust-vehicle" required placeholder="e.g., 2018 Chevy Silverado 1500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
-                        </div>
-                        <div>
-                            <label for="cust-service" class="block text-sm font-semibold text-slate-300 mb-2">Service Needed *</label>
-                            <select id="cust-service" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
-                                <option value="Jump Starts">Jump Starts</option>
-                                <option value="Vehicle Lockouts">Vehicle Lockouts</option>
-                                <option value="Flat Tires">Flat Tires</option>
-                                <option value="Fuel Delivery">Fuel Delivery</option>
-                                <option value="Winch-Outs & Recovery">Winch-Outs &amp; Recovery</option>
-                                <option value="Heavy-Duty Diesel Priming">Heavy-Duty Diesel Priming</option>
-                                <option value="Minor Mobile Repair ($30/hr)">Minor Mobile Repair ($30/hr)</option>
-                                <option value="Major Mobile Repair ($70/hr)">Major Mobile Repair ($70/hr)</option>
-                            </select>
-                        </div>
-                    </div>
-
                     <div>
-                        <label for="cust-location" class="block text-sm font-semibold text-slate-300 mb-2">Location / Address / Road *</label>
-                        <input type="text" id="cust-location" required placeholder="Street address, driveway, or highway/cross street" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                        <label for="cust-phone" class="block text-sm font-bold text-slate-700 mb-1">Callback Phone *</label>
+                        <input type="tel" id="cust-phone" required placeholder="(937) 555-1234" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-orange-500 focus:outline-none">
                     </div>
-
-                    <div>
-                        <label for="cust-notes" class="block text-sm font-semibold text-slate-300 mb-2">Details or Preferred Appointment Time</label>
-                        <textarea id="cust-notes" rows="3" placeholder="Share vehicle symptoms, preferred day/time, or notes..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg shadow-amber-400/20 transition flex items-center justify-center gap-2.5">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Build &amp; Route Request</span>
-                    </button>
-                </form>
-
-                <!-- Routed Request Output -->
-                <div id="dispatch-confirmation" class="hidden mt-8 bg-black border-2 border-emerald-500/60 rounded-2xl p-6 space-y-4">
-                    <div class="flex items-center justify-between gap-4">
-                        <div>
-                            <h3 id="confirmation-heading" class="text-lg sm:text-xl font-bold text-white">Request Ready</h3>
-                            <p id="confirmation-subtext" class="text-xs sm:text-sm text-slate-400"></p>
-                        </div>
-                        <button type="button" id="reset-form-btn" class="text-xs font-semibold text-slate-400 hover:text-white underline">Edit</button>
-                    </div>
-
-                    <div id="dispatch-ticket-text" class="bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed"></div>
-
-                    <div class="grid sm:grid-cols-3 gap-3">
-                        <a id="dispatch-call-link" href="tel:9375975650" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-3.5 px-4 rounded-xl text-center transition flex items-center justify-center gap-2 text-sm">
-                            <i class="fa-solid fa-phone-volume"></i>
-                            <span id="dispatch-call-label">Call (937) 597-5650</span>
-                        </a>
-                        <a id="dispatch-sms-link" href="sms:9375975650" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl text-center transition flex items-center justify-center gap-2 text-sm">
-                            <i class="fa-solid fa-comment-sms"></i>
-                            <span id="dispatch-sms-label">Text (937) 597-5650</span>
-                        </a>
-                        <a id="dispatch-email-link" href="mailto:camsroadsidellc@gmail.com" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 px-4 rounded-xl text-center transition flex items-center justify-center gap-2 text-sm">
-                            <i class="fa-solid fa-envelope text-orange-400"></i>
-                            <span>Email Request</span>
-                        </a>
-                    </div>
-
-                    <button type="button" id="copy-ticket-btn" class="text-xs sm:text-sm font-semibold text-orange-400 hover:text-orange-300 inline-flex items-center gap-1.5 pt-1">
-                        <i class="fa-regular fa-copy"></i>
-                        <span id="copy-status-text">Copy Request Details</span>
-                    </button>
                 </div>
-            </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="service-needed" class="block text-sm font-bold text-slate-700 mb-1">Service Needed *</label>
+                        <select id="service-needed" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:border-orange-500 focus:outline-none">
+                            <option value="Jump Starts">Jump Starts</option>
+                            <option value="Vehicle Lockouts">Vehicle Lockouts</option>
+                            <option value="Flat Tire Changes">Flat Tire Changes</option>
+                            <option value="Emergency Fuel Delivery">Emergency Fuel Delivery</option>
+                            <option value="Winch-Outs & Recovery">Winch-Outs &amp; Recovery</option>
+                            <option value="Heavy-Duty Diesel Priming">Heavy-Duty Diesel Priming</option>
+                            <option value="Batteries, Alternators & Starters">Batteries, Alternators &amp; Starters</option>
+                            <option value="Brakes, Rotors & Suspension">Brakes, Rotors &amp; Suspension</option>
+                            <option value="Diagnostics & Tune-Ups">Diagnostics &amp; Tune-Ups</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="dispatch-line" class="block text-sm font-bold text-slate-700 mb-1">Urgency / Line</label>
+                        <select id="dispatch-line" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:border-orange-500 focus:outline-none">
+                            <option value="emergency">Emergency Roadside Now (937-597-5650)</option>
+                            <option value="scheduling">Schedule Repair Appointment (937-507-5609)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="vehicle-info" class="block text-sm font-bold text-slate-700 mb-1">Vehicle Year, Make &amp; Model *</label>
+                    <input type="text" id="vehicle-info" required placeholder="e.g., 2018 Ford F-150 XLT" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-orange-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="location-info" class="block text-sm font-bold text-slate-700 mb-1">Current Location / Address / Mile Marker *</label>
+                    <input type="text" id="location-info" required placeholder="e.g., US-33 near Marysville exit, or 123 Main St, Richwood" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-orange-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="issue-notes" class="block text-sm font-bold text-slate-700 mb-1">Additional Details (Optional)</label>
+                    <textarea id="issue-notes" rows="3" placeholder="Tell us what happened or any landmarks nearby..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-orange-500 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-4 px-6 rounded-2xl shadow-lg transition text-base flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-comment-sms text-lg"></i>
+                    <span>Send Dispatch Text Now</span>
+                </button>
+            </form>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-black text-slate-400 border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid md:grid-cols-3 gap-8 items-start">
-                <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="brand-logo-slot logo-pure-black w-14 h-14 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden flex-shrink-0">
-                            <svg class="w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Footer Logo">
-                                <defs>
-                                    <linearGradient id="ftrShieldFill" x1="200" y1="54" x2="200" y2="338" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#141416"/>
-                                        <stop offset="100%" stop-color="#020203"/>
-                                    </linearGradient>
-                                    <linearGradient id="ftrChrome" x1="50" y1="50" x2="350" y2="340" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#f8fafc"/>
-                                        <stop offset="50%" stop-color="#ffffff"/>
-                                        <stop offset="100%" stop-color="#94a3b8"/>
-                                    </linearGradient>
-                                    <linearGradient id="ftrOrange" x1="60" y1="150" x2="340" y2="320" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#fb923c"/>
-                                        <stop offset="100%" stop-color="#ea580c"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="400" height="400" fill="#000000"/>
-                                <path d="M200 54 C142 54 96 68 62 88 L86 116 L86 176 C86 246 134 298 200 338 C266 298 314 246 314 176 L314 116 L338 88 C304 68 258 54 200 54 Z" fill="url(#ftrChrome)"/>
-                                <path d="M200 64 C148 64 105 77 75 94 L95 119 L95 176 C95 240 139 289 200 326 C261 289 305 240 305 176 L305 119 L325 94 C295 77 252 64 200 64 Z" fill="url(#ftrShieldFill)"/>
-                                <path d="M134 156 L144 102 C147 90 156 84 168 83 L232 83 C244 84 253 90 256 102 L266 156 Z" fill="#09090b" stroke="url(#ftrChrome)" stroke-width="4.5"/>
-                                <rect x="176" y="114" width="48" height="28" rx="5" fill="#09090b" stroke="url(#ftrChrome)" stroke-width="3.5"/>
-                                <rect x="182" y="120" width="36" height="16" rx="2" fill="url(#ftrOrange)"/>
-                                <polygon points="48,179 352,179 332,186 68,186" fill="url(#ftrOrange)"/>
-                                <g transform="translate(200, 214)" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="31" letter-spacing="1.2">
-                                    <text x="0" y="3.5" fill="#ea580c">CAMS ROADSIDE LLC</text>
-                                    <text x="0" y="0" fill="url(#ftrChrome)">CAMS ROADSIDE LLC</text>
-                                </g>
-                                <polygon points="68,223 332,223 352,230 48,230" fill="url(#ftrOrange)"/>
-                                <text x="200" y="246" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
-                                <g fill="url(#ftrOrange)">
-                                    <polygon points="122,265 137,265 153,283 139,289"/>
-                                    <polygon points="278,265 263,265 247,283 261,289"/>
-                                    <polygon points="200,264 205,277 219,275 208,284 215,297 200,289 185,297 192,284 181,275 195,277"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div>
-                            <span class="font-serifLogo text-base font-black text-white uppercase block">Cams Roadside LLC</span>
-                            <span class="text-xs text-orange-400 font-semibold block">Rain or Shine, We Will Be There Anytime</span>
-                        </div>
-                    </div>
-                    <p class="text-xs leading-relaxed">
-                        Richwood, Union County &amp; Central Ohio. First 10 travel miles FREE. Roadside assistance &amp; recovery (no heavy towing) + mobile mechanic repair.
-                    </p>
-                </div>
-
-                <div class="space-y-2 text-sm">
-                    <h4 class="font-display text-base font-bold uppercase text-white mb-2">Phone Lines</h4>
-                    <p><strong class="text-amber-400">Emergency Dispatch:</strong> <a href="tel:9375975650" class="text-white hover:text-amber-400 font-semibold">(937) 597-5650</a></p>
-                    <p><strong class="text-orange-400">Scheduling &amp; Appointments:</strong> <a href="tel:9375075609" class="text-white hover:text-orange-400 font-semibold">(937) 507-5609</a></p>
-                </div>
-
-                <div class="space-y-2 text-sm">
-                    <h4 class="font-display text-base font-bold uppercase text-white mb-2">Email &amp; Location</h4>
-                    <p><a href="mailto:camsroadsidellc@gmail.com" class="text-white hover:text-orange-400 break-all">camsroadsidellc@gmail.com</a></p>
-                    <p class="text-xs text-slate-500">Richwood, OH &bull; Union County &amp; Central Ohio</p>
-                </div>
+    <footer class="bg-black text-slate-400 py-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serifLogo text-white font-bold uppercase tracking-wide">Cams Roadside <span class="text-orange-400">LLC</span></p>
+                <p class="text-xs text-slate-500 mt-1">Richwood &amp; Central Ohio &bull; Rain or Shine, We Will Be There Anytime</p>
             </div>
-
-            <div class="border-t border-slate-900 mt-8 pt-6 text-center text-xs text-slate-500">
-                &copy; <span id="current-year"></span> Cams Roadside LLC. All rights reserved.
+            <div class="flex flex-wrap justify-center gap-4 text-xs font-bold">
+                <a href="tel:9375975650" class="text-amber-400 hover:underline">Emergency: (937) 597-5650</a>
+                <a href="tel:9375075609" class="text-slate-300 hover:underline">Scheduling: (937) 507-5609</a>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Mobile Bottom Call Bar -->
-    <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-black/95 backdrop-blur border-t border-slate-800 p-2.5 flex gap-2">
-        <a href="tel:9375975650" class="flex-1 bg-amber-400 text-slate-950 font-extrabold py-2.5 px-2 rounded-xl text-center text-xs flex flex-col items-center justify-center leading-tight">
-            <span class="text-[10px] uppercase opacity-80">Emergency</span>
-            <span><i class="fa-solid fa-phone mr-1"></i>(937) 597-5650</span>
+    <!-- Sticky Mobile Bottom Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-slate-950 border-t border-slate-800 p-2 grid grid-cols-2 gap-2">
+        <a href="tel:9375975650" class="flex items-center justify-center gap-2 bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl text-xs">
+            <i class="fa-solid fa-phone-volume"></i> Emergency Call
         </a>
-        <a href="tel:9375075609" class="flex-1 bg-slate-900 text-white font-bold py-2.5 px-2 rounded-xl text-center text-xs flex flex-col items-center justify-center border border-slate-700 leading-tight">
-            <span class="text-[10px] uppercase text-orange-400">Scheduling</span>
-            <span><i class="fa-solid fa-calendar-check mr-1 text-orange-400"></i>(937) 507-5609</span>
+        <a href="tel:9375075609" class="flex items-center justify-center gap-2 bg-slate-800 text-white font-bold py-3 rounded-xl text-xs border border-slate-700">
+            <i class="fa-solid fa-calendar-check text-amber-400"></i> Schedule Repair
         </a>
     </div>
 
+    <!-- Interactive Scripts -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            try {
-                // Current Year
-                const yearEl = document.getElementById('current-year');
-                if (yearEl) yearEl.textContent = new Date().getFullYear();
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
 
-                // Mobile Navigation Toggle
-                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-                const mobileMenu = document.getElementById('mobile-menu');
-                if (mobileMenuBtn && mobileMenu) {
-                    mobileMenuBtn.addEventListener('click', () => {
-                        mobileMenu.classList.toggle('hidden');
-                    });
-                    document.querySelectorAll('.mobile-link').forEach(link => {
-                        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-                    });
-                }
-
-                // Custom Logo Image Upload & Live Replacement
-                const customLogoInput = document.getElementById('custom-logo-input');
-                const logoSlots = document.querySelectorAll('.brand-logo-slot');
-                const resetLogoBtn = document.getElementById('reset-logo-btn');
-                const logoStatusLabel = document.getElementById('logo-status-label');
-                const defaultLogoHTML = Array.from(logoSlots).map(slot => slot.innerHTML);
-
-                document.querySelectorAll('.trigger-logo-upload').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        if (mobileMenu) mobileMenu.classList.add('hidden');
-                        if (customLogoInput) customLogoInput.click();
-                    });
-                });
-
-                if (customLogoInput) {
-                    customLogoInput.addEventListener('change', (e) => {
-                        const file = e.target.files && e.target.files[0];
-                        if (!file) return;
-                        const reader = new FileReader();
-                        reader.onload = (event) => {
-                            const dataUrl = event.target.result;
-                            logoSlots.forEach(slot => {
-                                slot.innerHTML = `<img src="${dataUrl}" alt="Cams Roadside LLC Custom Uploaded Logo" class="w-full h-full object-contain bg-black">`;
-                            });
-                            if (resetLogoBtn) resetLogoBtn.classList.remove('hidden');
-                            if (logoStatusLabel) logoStatusLabel.textContent = `Custom File Active: ${file.name}`;
-                        };
-                        reader.readAsDataURL(file);
-                    });
-                }
-
-                if (resetLogoBtn) {
-                    resetLogoBtn.addEventListener('click', () => {
-                        logoSlots.forEach((slot, idx) => {
-                            if (defaultLogoHTML[idx]) slot.innerHTML = defaultLogoHTML[idx];
-                        });
-                        if (customLogoInput) customLogoInput.value = '';
-                        resetLogoBtn.classList.add('hidden');
-                        if (logoStatusLabel) logoStatusLabel.textContent = 'Official Cams Roadside LLC Emblem';
-                    });
-                }
-
-                // Quick-Select Service from Service Cards
-                const serviceSelect = document.getElementById('cust-service');
-                const emergencyRadio = document.querySelector('input[name="request-line"][value="emergency"]');
-                const schedulingRadio = document.querySelector('input[name="request-line"][value="scheduling"]');
-
-                document.querySelectorAll('.quick-select-service').forEach(link => {
-                    link.addEventListener('click', () => {
-                        const service = link.getAttribute('data-service');
-                        const line = link.getAttribute('data-line');
-                        if (service && serviceSelect) {
-                            for (let i = 0; i < serviceSelect.options.length; i++) {
-                                if (serviceSelect.options[i].value === service) {
-                                    serviceSelect.selectedIndex = i;
-                                    break;
-                                }
-                            }
-                        }
-                        if (line === 'scheduling' && schedulingRadio) {
-                            schedulingRadio.checked = true;
-                        } else if (emergencyRadio) {
-                            emergencyRadio.checked = true;
-                        }
-                    });
-                });
-
-                // Interactive Labor & Travel Estimator (First 10 Miles FREE)
-                const calcServiceType = document.getElementById('calc-service-type');
-                const calcHoursWrapper = document.getElementById('calc-hours-wrapper');
-                const calcHours = document.getElementById('calc-hours');
-                const calcHoursDisplay = document.getElementById('calc-hours-display');
-                const calcMiles = document.getElementById('calc-miles');
-                const calcMilesDisplay = document.getElementById('calc-miles-display');
-
-                const estServiceLabel = document.getElementById('est-service-label');
-                const estServiceCost = document.getElementById('est-service-cost');
-                const estTravelLabel = document.getElementById('est-travel-label');
-                const estTravelCost = document.getElementById('est-travel-cost');
-                const estTotalCost = document.getElementById('est-total-cost');
-
-                const FREE_MILES = 10;
-                const EXTRA_MILE_RATE = 1.50;
-
-                function updateEstimate() {
-                    if (!calcServiceType || !calcHours || !calcMiles) return;
-                    const opt = calcServiceType.options[calcServiceType.selectedIndex];
-                    const rate = parseFloat(opt.getAttribute('data-rate'));
-                    const unit = opt.getAttribute('data-unit');
-                    const hours = parseFloat(calcHours.value);
-                    const miles = parseInt(calcMiles.value, 10);
-
-                    let serviceTotal = 0;
-                    if (unit === 'hour') {
-                        calcHoursWrapper.classList.remove('hidden');
-                        calcHoursDisplay.textContent = `${hours} ${hours === 1 ? 'Hour' : 'Hours'}`;
-                        serviceTotal = rate * hours;
-                        estServiceLabel.textContent = `Labor Estimate (${hours} hrs @ $${rate}/hr):`;
-                    } else {
-                        calcHoursWrapper.classList.add('hidden');
-                        serviceTotal = rate;
-                        estServiceLabel.textContent = 'Base Roadside Rate:';
-                    }
-                    estServiceCost.textContent = `$${serviceTotal.toFixed(2)}`;
-
-                    let travelTotal = 0;
-                    if (miles <= FREE_MILES) {
-                        calcMilesDisplay.textContent = `${miles} ${miles === 1 ? 'Mile' : 'Miles'} (FREE!)`;
-                        calcMilesDisplay.className = 'text-emerald-400 font-bold text-sm bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg';
-                        estTravelLabel.textContent = `Travel Fee (${miles} mi — First 10 FREE):`;
-                        estTravelCost.textContent = '$0.00 (FREE)';
-                        estTravelCost.className = 'font-bold text-emerald-400';
-                    } else {
-                        const billable = miles - FREE_MILES;
-                        travelTotal = billable * EXTRA_MILE_RATE;
-                        calcMilesDisplay.textContent = `${miles} Miles (${billable} billable mi)`;
-                        calcMilesDisplay.className = 'text-orange-400 font-bold text-sm bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg';
-                        estTravelLabel.textContent = `Travel Fee (${miles} mi, ${billable} mi past 10 free):`;
-                        estTravelCost.textContent = `$${travelTotal.toFixed(2)}`;
-                        estTravelCost.className = 'font-bold text-white';
-                    }
-
-                    estTotalCost.textContent = `$${(serviceTotal + travelTotal).toFixed(2)}`;
-                }
-
-                calcServiceType.addEventListener('change', updateEstimate);
-                calcHours.addEventListener('input', updateEstimate);
-                calcMiles.addEventListener('input', updateEstimate);
-                updateEstimate();
-
-                // Transfer Estimate into Request Form
-                const applyEstimateBtn = document.getElementById('apply-estimate-btn');
-                if (applyEstimateBtn) {
-                    applyEstimateBtn.addEventListener('click', () => {
-                        const val = calcServiceType.value;
-                        const miles = calcMiles.value;
-                        const hours = calcHours.value;
-                        const total = estTotalCost.textContent;
-
-                        if (val === 'minor') {
-                            serviceSelect.value = 'Minor Mobile Repair ($30/hr)';
-                            if (schedulingRadio) schedulingRadio.checked = true;
-                        } else if (val === 'major') {
-                            serviceSelect.value = 'Major Mobile Repair ($70/hr)';
-                            if (schedulingRadio) schedulingRadio.checked = true;
-                        } else if (val === 'roadside_rec') {
-                            serviceSelect.value = 'Winch-Out & Recovery';
-                            if (emergencyRadio) emergencyRadio.checked = true;
-                        } else {
-                            serviceSelect.value = 'Jump Starts';
-                            if (emergencyRadio) emergencyRadio.checked = true;
-                        }
-
-                        const notesEl = document.getElementById('cust-notes');
-                        const prefix = `[Estimate: ~${miles} mi from Richwood${unitIsHourly(val) ? `, ~${hours} hrs` : ''}, ${total}] `;
-                        if (notesEl && !notesEl.value.includes('[Estimate:')) {
-                            notesEl.value = prefix + notesEl.value;
-                        }
-
-                        document.getElementById('request-help').scrollIntoView({ behavior: 'smooth' });
-                    });
-                }
-
-                function unitIsHourly(val) {
-                    return val === 'minor' || val === 'major';
-                }
-
-                // Smart Dispatch / Scheduling Form Routing
-                const dispatchForm = document.getElementById('dispatch-form');
-                const dispatchConfirmation = document.getElementById('dispatch-confirmation');
-                const confirmationHeading = document.getElementById('confirmation-heading');
-                const confirmationSubtext = document.getElementById('confirmation-subtext');
-                const dispatchTicketText = document.getElementById('dispatch-ticket-text');
-                const dispatchCallLink = document.getElementById('dispatch-call-link');
-                const dispatchCallLabel = document.getElementById('dispatch-call-label');
-                const dispatchSmsLink = document.getElementById('dispatch-sms-link');
-                const dispatchSmsLabel = document.getElementById('dispatch-sms-label');
-                const dispatchEmailLink = document.getElementById('dispatch-email-link');
-                const copyTicketBtn = document.getElementById('copy-ticket-btn');
-                const copyStatusText = document.getElementById('copy-status-text');
-
-                if (dispatchForm) {
-                    dispatchForm.addEventListener('submit', (e) => {
-                        e.preventDefault();
-                        const selectedLine = document.querySelector('input[name="request-line"]:checked');
-                        const isScheduling = selectedLine && selectedLine.value === 'scheduling';
-
-                        const rawPhone = isScheduling ? '9375075609' : '9375975650';
-                        const displayPhone = isScheduling ? '(937) 507-5609' : '(937) 597-5650';
-                        const headerText = isScheduling
-                            ? 'CAMS ROADSIDE LLC - SCHEDULED APPOINTMENT'
-                            : 'CAMS ROADSIDE LLC - EMERGENCY DISPATCH';
-
-                        const name = document.getElementById('cust-name').value.trim();
-                        const phone = document.getElementById('cust-phone').value.trim();
-                        const vehicle = document.getElementById('cust-vehicle').value.trim();
-                        const service = document.getElementById('cust-service').value;
-                        const location = document.getElementById('cust-location').value.trim();
-                        const notes = document.getElementById('cust-notes').value.trim() || 'None';
-
-                        const ticket =
-`${headerText}
-Name:     ${name}
-Phone:    ${phone}
-Vehicle:  ${vehicle}
-Service:  ${service}
-Location: ${location}
-Notes:    ${notes}`;
-
-                        dispatchTicketText.textContent = ticket;
-                        confirmationHeading.textContent = isScheduling
-                            ? `Routed to Scheduling (${displayPhone})`
-                            : `Routed to Emergency Dispatch (${displayPhone})`;
-                        confirmationSubtext.textContent = isScheduling
-                            ? 'Call, text, or email your appointment details to Cams Roadside LLC.'
-                            : 'Call, text, or email your emergency roadside details to Cams Roadside LLC.';
-
-                        dispatchCallLink.href = `tel:${rawPhone}`;
-                        dispatchCallLabel.textContent = `Call ${displayPhone}`;
-
-                        const encodedTicket = encodeURIComponent(ticket);
-                        const encodedSubject = encodeURIComponent(`${isScheduling ? 'Scheduling' : 'Emergency'}: ${service} - ${name}`);
-                        dispatchSmsLink.href = `sms:${rawPhone}?body=${encodedTicket}`;
-                        dispatchSmsLabel.textContent = `Text ${displayPhone}`;
-                        dispatchEmailLink.href = `mailto:camsroadsidellc@gmail.com?subject=${encodedSubject}&body=${encodedTicket}`;
-
-                        dispatchConfirmation.classList.remove('hidden');
-                        dispatchConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    });
-                }
-
-                const resetFormBtn = document.getElementById('reset-form-btn');
-                if (resetFormBtn && dispatchConfirmation) {
-                    resetFormBtn.addEventListener('click', () => {
-                        dispatchConfirmation.classList.add('hidden');
-                    });
-                }
-
-                if (copyTicketBtn && dispatchTicketText) {
-                    copyTicketBtn.addEventListener('click', () => {
-                        const ta = document.createElement('textarea');
-                        ta.value = dispatchTicketText.textContent;
-                        ta.style.position = 'fixed';
-                        ta.style.opacity = '0';
-                        document.body.appendChild(ta);
-                        ta.select();
-                        try {
-                            document.execCommand('copy');
-                            copyStatusText.textContent = 'Copied Request Details!';
-                            setTimeout(() => {
-                                copyStatusText.textContent = 'Copy Request Details';
-                            }, 2500);
-                        } catch (err) {
-                            copyStatusText.textContent = 'Select text to copy';
-                        }
-                        document.body.removeChild(ta);
-                    });
-                }
-            } catch (err) {
-                console.error('Initialization error:', err);
-            }
+        // Quick-select service buttons
+        document.querySelectorAll('.quick-select-service').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const service = btn.getAttribute('data-service');
+                const line = btn.getAttribute('data-line');
+                const serviceSelect = document.getElementById('service-needed');
+                const lineSelect = document.getElementById('dispatch-line');
+                if (serviceSelect && service) serviceSelect.value = service;
+                if (lineSelect && line) lineSelect.value = line;
+            });
         });
+
+        // Interactive Rate & Mileage Estimator
+        let selectedRate = 65;
+        let selectedMode = 'flat';
+        const hoursControl = document.getElementById('hours-control');
+        const hoursSlider = document.getElementById('hours-slider');
+        const hoursVal = document.getElementById('hours-val');
+        const milesSlider = document.getElementById('miles-slider');
+        const milesVal = document.getElementById('miles-val');
+        const freeBadge = document.getElementById('free-badge');
+        const estTotal = document.getElementById('est-total');
+        const estBreakdown = document.getElementById('est-breakdown');
+
+        function updateEstimate() {
+            const miles = parseInt(milesSlider.value, 10);
+            const hours = parseFloat(hoursSlider.value);
+            milesVal.textContent = miles;
+            hoursVal.textContent = hours;
+
+            const extraMiles = Math.max(0, miles - 10);
+            const travelCost = extraMiles * 2;
+
+            if (extraMiles === 0) {
+                freeBadge.textContent = 'FREE Travel';
+                freeBadge.className = 'text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full ml-1';
+            } else {
+                freeBadge.textContent = `+$${travelCost} (${extraMiles} extra mi)`;
+                freeBadge.className = 'text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full ml-1';
+            }
+
+            let laborCost = selectedMode === 'flat' ? selectedRate : selectedRate * hours;
+            let total = laborCost + travelCost;
+            estTotal.textContent = `$${total.toFixed(2)}`;
+
+            if (selectedMode === 'flat') {
+                estBreakdown.textContent = `Base roadside call ($${laborCost}) + $${travelCost} travel (${extraMiles === 0 ? 'within 10 free miles' : extraMiles + ' mi over 10 free'})`;
+            } else {
+                estBreakdown.textContent = `${hours} hrs @ $${selectedRate}/hr ($${laborCost}) + $${travelCost} travel (${extraMiles === 0 ? 'within 10 free miles' : extraMiles + ' mi over 10 free'})`;
+            }
+        }
+
+        document.querySelectorAll('.est-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.est-type-btn').forEach(b => {
+                    b.classList.remove('bg-amber-400', 'text-slate-950', 'font-extrabold', 'border-amber-400');
+                    b.classList.add('bg-slate-800', 'text-white', 'font-bold', 'border-slate-700');
+                });
+                btn.classList.remove('bg-slate-800', 'text-white', 'font-bold', 'border-slate-700');
+                btn.classList.add('bg-amber-400', 'text-slate-950', 'font-extrabold', 'border-amber-400');
+
+                selectedRate = parseInt(btn.getAttribute('data-rate'), 10);
+                selectedMode = btn.getAttribute('data-mode');
+                hoursControl.classList.toggle('hidden', selectedMode === 'flat');
+                updateEstimate();
+            });
+        });
+
+        if (hoursSlider && milesSlider) {
+            hoursSlider.addEventListener('input', updateEstimate);
+            milesSlider.addEventListener('input', updateEstimate);
+            updateEstimate();
+        }
+
+        // Dispatch SMS Form Handler
+        const dispatchForm = document.getElementById('dispatch-form');
+        if (dispatchForm) {
+            dispatchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('cust-name').value.trim();
+                const phone = document.getElementById('cust-phone').value.trim();
+                const service = document.getElementById('service-needed').value;
+                const line = document.getElementById('dispatch-line').value;
+                const vehicle = document.getElementById('vehicle-info').value.trim();
+                const location = document.getElementById('location-info').value.trim();
+                const notes = document.getElementById('issue-notes').value.trim();
+
+                const targetNumber = line === 'emergency' ? '9375975650' : '9375075609';
+                const msg = `CAMS ROADSIDE REQUEST:\nName: ${name}\nPhone: ${phone}\nService: ${service}\nVehicle: ${vehicle}\nLocation: ${location}${notes ? '\nNotes: ' + notes : ''}`;
+                window.location.href = `sms:${targetNumber}?&body=${encodeURIComponent(msg)}`;
+            });
+        }
     </script>
 </body>
 </html>
