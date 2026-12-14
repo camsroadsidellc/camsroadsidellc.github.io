@@ -637,7 +637,7 @@
         <!-- Job Site Photo Gallery ("In the Field") Section -->
         <section id="job-photos" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                     <div>
                         <span class="text-orange-600 font-bold uppercase tracking-wider text-sm">In the Field</span>
                         <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 uppercase mt-1">
@@ -650,6 +650,22 @@
                     <button type="button" id="toggle-photo-uploader-btn" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-slate-800 transition self-start sm:self-auto">
                         <i class="fa-solid fa-camera"></i> Owner Photo Upload
                     </button>
+                </div>
+
+                <!-- Rotation Controls Bar -->
+                <div id="photo-rotator-controls" class="hidden mb-6 bg-white border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="prev-photos-btn" aria-label="Previous job photos" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">
+                            <i class="fa-solid fa-chevron-left text-amber-400"></i> Previous
+                        </button>
+                        <button type="button" id="next-photos-btn" aria-label="Next job photos" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">
+                            Next <i class="fa-solid fa-chevron-right text-amber-400"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-semibold text-slate-600">
+                        <span id="photo-range-indicator">Showing 1&ndash;3</span>
+                        <span id="photo-auto-status" class="text-emerald-700 font-bold">&bull; Auto-Rotating</span>
+                    </div>
                 </div>
 
                 <!-- Owner Upload Panel (PIN-Protected) -->
@@ -1160,17 +1176,176 @@
                 });
             }
 
-            // Job Site Photos via Supabase Storage Bucket ("job-photos")
+            // Job Site Photos via Supabase Storage Bucket ("job-photos") + Auto-Rotation
+            const photoSection = document.getElementById('job-photos');
             const togglePhotoBtn = document.getElementById('toggle-photo-uploader-btn');
             const photoPanel = document.getElementById('photo-uploader-panel');
             const photoForm = document.getElementById('job-photo-form');
             const uploadPhotoBtn = document.getElementById('upload-photo-btn');
             const photoStatus = document.getElementById('photo-upload-status');
             const photosGrid = document.getElementById('job-photos-grid');
+            const rotatorControls = document.getElementById('photo-rotator-controls');
+            const prevPhotosBtn = document.getElementById('prev-photos-btn');
+            const nextPhotosBtn = document.getElementById('next-photos-btn');
+            const rangeIndicator = document.getElementById('photo-range-indicator');
+            const autoStatusLabel = document.getElementById('photo-auto-status');
+
+            const PHOTOS_PER_VIEW = 3;
+            const ROTATION_INTERVAL_MS = 4500;
+            let loadedPhotos = [];
+            let photoStartIndex = 0;
+            let rotationTimer = null;
+            let isHoverOrFocusPaused = false;
+
+            function isUploaderOpen() {
+                return Boolean(photoPanel && !photoPanel.classList.contains('hidden'));
+            }
+
+            function canAutoRotate() {
+                return loadedPhotos.length > PHOTOS_PER_VIEW && !isHoverOrFocusPaused && !isUploaderOpen();
+            }
+
+            function updateAutoStatusBadge() {
+                if (!autoStatusLabel) return;
+                if (loadedPhotos.length <= PHOTOS_PER_VIEW) {
+                    autoStatusLabel.textContent = loadedPhotos.length > 0 ? '\u2022 Showing All' : '';
+                    autoStatusLabel.className = 'text-slate-500 font-bold';
+                    return;
+                }
+                if (canAutoRotate()) {
+                    autoStatusLabel.textContent = '\u2022 Auto-Rotating';
+                    autoStatusLabel.className = 'text-emerald-700 font-bold';
+                } else {
+                    autoStatusLabel.textContent = '\u2022 Paused';
+                    autoStatusLabel.className = 'text-amber-700 font-bold';
+                }
+            }
+
+            function stopPhotoRotation() {
+                if (rotationTimer) {
+                    clearInterval(rotationTimer);
+                    rotationTimer = null;
+                }
+                updateAutoStatusBadge();
+            }
+
+            function startPhotoRotation() {
+                stopPhotoRotation();
+                if (!canAutoRotate()) return;
+                rotationTimer = setInterval(function () {
+                    advancePhotoBatch(1);
+                }, ROTATION_INTERVAL_MS);
+                updateAutoStatusBadge();
+            }
+
+            function getVisiblePhotos() {
+                const total = loadedPhotos.length;
+                if (total <= PHOTOS_PER_VIEW) {
+                    return loadedPhotos.map(function (photo, idx) {
+                        return { photo: photo, position: idx + 1 };
+                    });
+                }
+                const count = Math.min(PHOTOS_PER_VIEW, total);
+                const items = [];
+                for (let i = 0; i < count; i++) {
+                    const idx = (photoStartIndex + i) % total;
+                    items.push({ photo: loadedPhotos[idx], position: idx + 1 });
+                }
+                return items;
+            }
+
+            function renderPhotoBatch() {
+                if (!photosGrid) return;
+                const total = loadedPhotos.length;
+
+                if (total === 0) {
+                    if (rotatorControls) rotatorControls.classList.add('hidden');
+                    photosGrid.innerHTML = '<p class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600">No job site photos uploaded yet. Use <strong>Owner Photo Upload</strong> to add photos from the field.</p>';
+                    return;
+                }
+
+                if (rotatorControls) {
+                    rotatorControls.classList.toggle('hidden', total <= 1);
+                    if (prevPhotosBtn) prevPhotosBtn.disabled = total <= PHOTOS_PER_VIEW;
+                    if (nextPhotosBtn) nextPhotosBtn.disabled = total <= PHOTOS_PER_VIEW;
+                }
+
+                const visibleItems = getVisiblePhotos();
+                if (rangeIndicator) {
+                    if (total <= PHOTOS_PER_VIEW) {
+                        rangeIndicator.textContent = 'Showing 1\u2013' + total + ' of ' + total;
+                    } else {
+                        const firstPos = visibleItems[0].position;
+                        const lastPos = visibleItems[visibleItems.length - 1].position;
+                        rangeIndicator.textContent = 'Showing ' + firstPos + '\u2013' + lastPos + ' of ' + total;
+                    }
+                }
+
+                photosGrid.innerHTML = visibleItems.map(function (entry) {
+                    const item = entry.photo;
+                    return (
+                        '<figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-all duration-300">' +
+                            '<div class="aspect-[4/3] bg-slate-900 overflow-hidden">' +
+                                '<img src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.caption) + '" loading="lazy" class="w-full h-full object-cover">' +
+                            '</div>' +
+                            '<figcaption class="p-4 text-sm font-semibold text-slate-800">' + escapeHtml(item.caption) + '</figcaption>' +
+                        '</figure>'
+                    );
+                }).join('');
+
+                updateAutoStatusBadge();
+            }
+
+            function advancePhotoBatch(step) {
+                const total = loadedPhotos.length;
+                if (total <= PHOTOS_PER_VIEW) return;
+                photoStartIndex = (photoStartIndex + step + total) % total;
+                renderPhotoBatch();
+            }
+
+            if (prevPhotosBtn) {
+                prevPhotosBtn.addEventListener('click', function () {
+                    advancePhotoBatch(-PHOTOS_PER_VIEW);
+                    startPhotoRotation();
+                });
+            }
+
+            if (nextPhotosBtn) {
+                nextPhotosBtn.addEventListener('click', function () {
+                    advancePhotoBatch(PHOTOS_PER_VIEW);
+                    startPhotoRotation();
+                });
+            }
+
+            if (photoSection) {
+                photoSection.addEventListener('mouseenter', function () {
+                    isHoverOrFocusPaused = true;
+                    stopPhotoRotation();
+                });
+                photoSection.addEventListener('mouseleave', function () {
+                    isHoverOrFocusPaused = false;
+                    startPhotoRotation();
+                });
+                photoSection.addEventListener('focusin', function () {
+                    isHoverOrFocusPaused = true;
+                    stopPhotoRotation();
+                });
+                photoSection.addEventListener('focusout', function (e) {
+                    if (!photoSection.contains(e.relatedTarget)) {
+                        isHoverOrFocusPaused = false;
+                        startPhotoRotation();
+                    }
+                });
+            }
 
             if (togglePhotoBtn && photoPanel) {
                 togglePhotoBtn.addEventListener('click', function () {
                     photoPanel.classList.toggle('hidden');
+                    if (isUploaderOpen()) {
+                        stopPhotoRotation();
+                    } else {
+                        startPhotoRotation();
+                    }
                 });
             }
 
@@ -1192,6 +1367,8 @@
             async function loadJobPhotos() {
                 if (!photosGrid) return;
                 if (!supabaseClient) {
+                    stopPhotoRotation();
+                    if (rotatorControls) rotatorControls.classList.add('hidden');
                     photosGrid.innerHTML = '<p class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-600">Supabase client unavailable.</p>';
                     return;
                 }
@@ -1201,6 +1378,9 @@
                     .list('', { limit: 24, sortBy: { column: 'created_at', order: 'desc' } });
 
                 if (error) {
+                    loadedPhotos = [];
+                    stopPhotoRotation();
+                    if (rotatorControls) rotatorControls.classList.add('hidden');
                     photosGrid.innerHTML = '<p class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-600">Job site photo bucket (<strong>' + escapeHtml(PHOTO_BUCKET) + '</strong>) is ready to connect in Supabase Storage.</p>';
                     return;
                 }
@@ -1209,24 +1389,17 @@
                     return f.name && !f.name.startsWith('.') && /\.(jpe?g|png|webp|gif)$/i.test(f.name);
                 });
 
-                if (files.length === 0) {
-                    photosGrid.innerHTML = '<p class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600">No job site photos uploaded yet. Use <strong>Owner Photo Upload</strong> to add photos from the field.</p>';
-                    return;
-                }
-
-                photosGrid.innerHTML = files.map(function (file) {
+                loadedPhotos = files.map(function (file) {
                     const { data: pub } = supabaseClient.storage.from(PHOTO_BUCKET).getPublicUrl(file.name);
-                    const url = pub && pub.publicUrl ? pub.publicUrl : '';
-                    const caption = cleanCaptionFromFilename(file.name);
-                    return (
-                        '<figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">' +
-                            '<div class="aspect-[4/3] bg-slate-900 overflow-hidden">' +
-                                '<img src="' + escapeHtml(url) + '" alt="' + escapeHtml(caption) + '" loading="lazy" class="w-full h-full object-cover">' +
-                            '</div>' +
-                            '<figcaption class="p-4 text-sm font-semibold text-slate-800">' + escapeHtml(caption) + '</figcaption>' +
-                        '</figure>'
-                    );
-                }).join('');
+                    return {
+                        url: pub && pub.publicUrl ? pub.publicUrl : '',
+                        caption: cleanCaptionFromFilename(file.name)
+                    };
+                });
+
+                photoStartIndex = 0;
+                renderPhotoBatch();
+                startPhotoRotation();
             }
 
             if (photoForm) {
