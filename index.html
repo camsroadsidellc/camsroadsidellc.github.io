@@ -66,80 +66,75 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 pb-24 sm:pb-0">
 
     <!-- Top Emergency & Scheduling Alert Bar -->
-    <div class="bg-amber-400 text-slate-950 text-[11px] sm:text-sm font-bold py-2 px-3 sm:px-4 text-center">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
-            <span class="leading-snug"><i class="fa-solid fa-bolt mr-1"></i>RICHWOOD &amp; CENTRAL OHIO &bull; FIRST 10 TRAVEL MILES FREE!</span>
-            <span class="hidden md:inline">&bull;</span>
-            <a href="tel:9375075650" class="inline-flex items-center gap-1.5 bg-black text-amber-400 px-3 py-1 rounded-full text-[11px] sm:text-xs hover:bg-slate-900 transition whitespace-nowrap">
-                <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
-                </svg>
-                <span>Emergency Dispatch: (937) 507-5650</span>
+    <div class="bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold py-2 px-3 sm:px-4 text-center">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>Richwood &amp; Central Ohio &bull; First 10 Travel Miles Free!</span>
+            <span class="hidden sm:inline">&bull;</span>
+            <a href="tel:9375075650" class="underline font-extrabold hover:text-slate-800">
+                Emergency: (937) 507-5650
             </a>
-            <a href="tel:9375075609" class="inline-flex items-center gap-1.5 bg-slate-900 text-white px-3 py-1 rounded-full text-[11px] sm:text-xs hover:bg-slate-800 transition whitespace-nowrap">
-                <i class="fa-solid fa-calendar-check text-amber-400 text-xs shrink-0"></i>
-                <span>Scheduling &amp; Appointments: (937) 507-5609</span>
+            <span class="hidden sm:inline">&bull;</span>
+            <a href="tel:9375075609" class="underline font-extrabold hover:text-slate-800">
+                Scheduling: (937) 507-5609
             </a>
         </div>
     </div>
 
     <!-- Sticky Header -->
     <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between min-h-[5.5rem] py-2 gap-2">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-[4.5rem] sm:min-h-[5.5rem] py-2 gap-2">
                 <!-- Brand Logo -->
-                <div class="flex items-center gap-3 min-w-0">
-                    <a href="#" class="flex items-center gap-3 group min-w-0" title="Cams Roadside LLC - Home">
-                        <div class="brand-logo-slot logo-pure-black relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-slate-800 flex items-center justify-center shadow-lg overflow-hidden group-hover:scale-105 transition-transform flex-shrink-0">
-                            <img
-                                src="./logo.png"
-                                alt="Cams Roadside LLC Logo"
-                                class="w-full h-full object-contain p-1"
-                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                            >
-                            <svg class="hidden w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Shield Logo">
-                                <defs>
-                                    <linearGradient id="hdrShieldFill" x1="200" y1="56" x2="200" y2="338" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#141416"/>
-                                        <stop offset="55%" stop-color="#09090b"/>
-                                        <stop offset="100%" stop-color="#020203"/>
-                                    </linearGradient>
-                                    <linearGradient id="hdrChrome" x1="50" y1="50" x2="350" y2="340" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#f8fafc"/>
-                                        <stop offset="22%" stop-color="#94a3b8"/>
-                                        <stop offset="48%" stop-color="#ffffff"/>
-                                        <stop offset="72%" stop-color="#64748b"/>
-                                        <stop offset="100%" stop-color="#e2e8f0"/>
-                                    </linearGradient>
-                                    <linearGradient id="hdrOrange" x1="60" y1="150" x2="340" y2="320" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#fb923c"/>
-                                        <stop offset="55%" stop-color="#f97316"/>
-                                        <stop offset="100%" stop-color="#ea580c"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="400" height="400" fill="#000000"/>
-                                <path d="M200 54 C142 54 96 68 62 88 L86 116 L86 176 C86 246 134 298 200 338 C266 298 314 246 314 176 L314 116 L338 88 C304 68 258 54 200 54 Z" fill="url(#hdrChrome)"/>
-                                <path d="M200 64 C148 64 105 77 75 94 L95 119 L95 176 C95 240 139 289 200 326 C261 289 305 240 305 176 L305 119 L325 94 C295 77 252 64 200 64 Z" fill="url(#hdrShieldFill)" stroke="#1e293b" stroke-width="2"/>
-                                <polygon points="48,179 352,179 332,186 68,186" fill="url(#hdrOrange)"/>
-                                <g transform="translate(200, 214)" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="31" letter-spacing="1.2">
-                                    <text x="0" y="3.5" fill="#ea580c">CAMS ROADSIDE LLC</text>
-                                    <text x="0" y="0" fill="url(#hdrChrome)" stroke="#09090b" stroke-width="1.2" paint-order="stroke fill">CAMS ROADSIDE LLC</text>
-                                </g>
-                                <polygon points="68,223 332,223 352,230 48,230" fill="url(#hdrOrange)"/>
-                                <text x="200" y="248" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
-                            </svg>
-                        </div>
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0" title="Cams Roadside LLC - Home">
+                    <div class="brand-logo-slot logo-pure-black relative w-11 h-11 sm:w-16 sm:h-16 rounded-xl border border-slate-800 flex items-center justify-center shadow-lg overflow-hidden group-hover:scale-105 transition-transform shrink-0">
+                        <img
+                            src="./logo.png"
+                            alt="Cams Roadside LLC Logo"
+                            class="w-full h-full object-contain p-1"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <svg class="hidden w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Shield Logo">
+                            <defs>
+                                <linearGradient id="hdrShieldFill" x1="200" y1="56" x2="200" y2="338" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#141416"/>
+                                    <stop offset="55%" stop-color="#09090b"/>
+                                    <stop offset="100%" stop-color="#020203"/>
+                                </linearGradient>
+                                <linearGradient id="hdrChrome" x1="50" y1="50" x2="350" y2="340" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#f8fafc"/>
+                                    <stop offset="22%" stop-color="#94a3b8"/>
+                                    <stop offset="48%" stop-color="#ffffff"/>
+                                    <stop offset="72%" stop-color="#64748b"/>
+                                    <stop offset="100%" stop-color="#e2e8f0"/>
+                                </linearGradient>
+                                <linearGradient id="hdrOrange" x1="60" y1="150" x2="340" y2="320" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fb923c"/>
+                                    <stop offset="55%" stop-color="#f97316"/>
+                                    <stop offset="100%" stop-color="#ea580c"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="400" fill="#000000"/>
+                            <path d="M200 54 C142 54 96 68 62 88 L86 116 L86 176 C86 246 134 298 200 338 C266 298 314 246 314 176 L314 116 L338 88 C304 68 258 54 200 54 Z" fill="url(#hdrChrome)"/>
+                            <path d="M200 64 C148 64 105 77 75 94 L95 119 L95 176 C95 240 139 289 200 326 C261 289 305 240 305 176 L305 119 L325 94 C295 77 252 64 200 64 Z" fill="url(#hdrShieldFill)" stroke="#1e293b" stroke-width="2"/>
+                            <polygon points="48,179 352,179 332,186 68,186" fill="url(#hdrOrange)"/>
+                            <g transform="translate(200, 214)" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="31" letter-spacing="1.2">
+                                <text x="0" y="3.5" fill="#ea580c">CAMS ROADSIDE LLC</text>
+                                <text x="0" y="0" fill="url(#hdrChrome)" stroke="#09090b" stroke-width="1.2" paint-order="stroke fill">CAMS ROADSIDE LLC</text>
+                            </g>
+                            <polygon points="68,223 332,223 352,230 48,230" fill="url(#hdrOrange)"/>
+                            <text x="200" y="248" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
+                        </svg>
+                    </div>
 
-                        <div class="min-w-0">
-                            <span class="font-serifLogo text-lg sm:text-xl font-black tracking-wide uppercase block leading-tight text-white truncate">
-                                Cams Roadside <span class="text-orange-400">LLC</span>
-                            </span>
-                            <span class="text-[11px] sm:text-xs text-orange-400 font-semibold tracking-wide block truncate">
-                                Rain or Shine, We Will Be There Anytime
-                            </span>
-                        </div>
-                    </a>
-                </div>
+                    <div class="min-w-0">
+                        <span class="font-serifLogo text-base sm:text-xl font-black tracking-wide uppercase block leading-tight text-white truncate">
+                            Cams Roadside <span class="text-orange-400">LLC</span>
+                        </span>
+                        <span class="hidden sm:block text-xs text-orange-400 font-semibold tracking-wide truncate">
+                            Rain or Shine, We Will Be There Anytime
+                        </span>
+                    </div>
+                </a>
 
                 <!-- Desktop Navigation -->
                 <nav class="hidden lg:flex items-center space-x-5 text-sm font-semibold text-slate-300">
@@ -153,23 +148,20 @@
                 </nav>
 
                 <!-- CTA & Mobile Menu Toggle -->
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <a href="tel:9375075650" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition transform active:scale-95 text-xs sm:text-sm" title="Emergency Roadside Dispatch">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <a href="tel:9375075650" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition transform active:scale-95 text-xs sm:text-sm whitespace-nowrap" title="Emergency Roadside Dispatch">
                         <i class="fa-solid fa-phone-volume"></i>
-                        <div class="text-left leading-tight">
-                            <span class="block text-[10px] uppercase tracking-wider font-extrabold opacity-80">Emergency</span>
-                            <span class="block font-extrabold">(937) 507-5650</span>
-                        </div>
+                        <span>(937) 507-5650</span>
                     </a>
-                    <a href="tel:9375075609" class="hidden sm:inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl transition transform active:scale-95 text-xs sm:text-sm" title="Scheduling & Appointments">
+                    <a href="tel:9375075609" class="hidden sm:inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl transition transform active:scale-95 text-xs sm:text-sm whitespace-nowrap" title="Scheduling & Appointments">
                         <i class="fa-solid fa-calendar-check text-amber-400"></i>
                         <div class="text-left leading-tight">
                             <span class="block text-[10px] uppercase tracking-wider text-amber-400 font-bold">Scheduling</span>
                             <span class="block font-bold">(937) 507-5609</span>
                         </div>
                     </a>
-                    <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="lg:hidden p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400 hover:bg-slate-800 transition">
-                        <i class="fa-solid fa-bars text-lg"></i>
+                    <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="lg:hidden p-2.5 sm:p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400 hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-bars text-base sm:text-lg"></i>
                     </button>
                 </div>
             </div>
