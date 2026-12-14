@@ -469,7 +469,7 @@
                         Upfront Labor Rates &amp; Smart Estimator
                     </h2>
                     <p class="text-slate-300 mt-3 text-base sm:text-lg">
-                        Tell us what is going on in plain words to get an automatic labor-time estimate, or adjust hours and mileage yourself. First <strong class="text-amber-400">10 travel miles are FREE</strong>.
+                        Tell us what is going on in plain words to get a realistic labor-time estimate, or adjust hours and mileage yourself. First <strong class="text-amber-400">10 travel miles are FREE</strong>.
                     </p>
                 </div>
 
@@ -509,7 +509,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                             <h3 class="font-display text-2xl font-bold text-white uppercase">Smart Symptom &amp; Labor Estimator</h3>
                             <span class="text-xs font-bold uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
-                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto-Estimates Labor
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Realistic Labor Guide
                             </span>
                         </div>
 
@@ -518,7 +518,7 @@
                                 <label for="symptom-input" class="block text-sm font-semibold text-slate-300 mb-2">
                                     Describe What&rsquo;s Happening With Your Vehicle
                                 </label>
-                                <textarea id="symptom-input" rows="3" placeholder="Example: Battery is dead and alternator light is on, OR brakes are grinding on the front left, OR coolant leaking from water pump..." class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white px-4 py-3 text-sm focus:outline-none focus:border-amber-400"></textarea>
+                                <textarea id="symptom-input" rows="3" placeholder="Example: Alternator stopped charging, front brake rotors grinding, or water pump leaking coolant..." class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white px-4 py-3 text-sm focus:outline-none focus:border-amber-400"></textarea>
                                 <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                                     <div class="flex flex-wrap gap-1.5 text-xs">
                                         <button type="button" data-sample="Dead battery and weak jump start check" class="symptom-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Dead Battery</button>
@@ -534,7 +534,7 @@
                             </div>
 
                             <div id="symptom-insight" class="rounded-2xl bg-slate-900 border border-slate-800 p-4 text-xs sm:text-sm text-slate-300">
-                                <span class="font-bold text-amber-400">Smart Estimate Note:</span> Type your symptoms and tap <strong>Estimate Labor Time</strong> (or pick a quick example) to automatically set the suggested repair tier and labor hours.
+                                <span class="font-bold text-amber-400">Smart Estimate Note:</span> Enter your symptoms and tap <strong>Estimate Labor Time</strong> (or pick a quick example) to set a realistic tier and labor-hour starting point. Actual time can shift with rusted bolts, vehicle access, or weather.
                             </div>
 
                             <div class="grid sm:grid-cols-2 gap-4">
@@ -565,7 +565,7 @@
                             <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
                                 <div>
                                     <span class="block text-xs uppercase tracking-wider text-slate-400">Estimated Labor + Travel</span>
-                                    <span class="text-xs text-slate-500">Rough guide only; excludes parts, fuel, or specialty fees</span>
+                                    <span class="text-xs text-slate-500">Rough guide only; excludes parts, fuel, seized hardware, or site conditions</span>
                                 </div>
                                 <span id="calc-total" class="text-3xl font-extrabold text-amber-400">$30.00</span>
                             </div>
@@ -974,41 +974,60 @@
                 const text = (symptomInput ? symptomInput.value : '').toLowerCase().trim();
                 if (!text) {
                     if (symptomInsight) {
-                        symptomInsight.innerHTML = '<span class="font-bold text-amber-400">Tip:</span> Enter what your vehicle is doing (like a dead battery, grinding brakes, alternator issue, winch-out, or water pump leak) to estimate labor time.';
+                        symptomInsight.innerHTML = '<span class="font-bold text-amber-400">Tip:</span> Enter what your vehicle is doing (like a dead battery, grinding brakes, alternator issue, winch-out, or water pump leak) to get a realistic labor estimate.';
                     }
                     return;
                 }
 
                 let tier = 30;
                 let suggestedHours = 1.0;
-                let reason = 'Standard mobile/roadside task estimated at Minor rate ($30/hr).';
+                let reason = 'Standard mobile/roadside job estimated at Minor rate ($30/hr) for ~1.0 hr (typically 1.0–1.5 hrs depending on access).';
 
-                if (/(water pump|radiator|heater core|control arm|strut|shock|ball joint|tie rod|wheel bearing|axle|cv |fuel pump|injector|manifold|gasket|timing|overheat)/.test(text)) {
+                if (/(water pump|radiator|heater core|control arm|strut|shock|ball joint|tie rod|wheel bearing|axle|cv\b|fuel pump|injector|manifold|gasket|timing|overheat)/.test(text)) {
                     tier = 70;
-                    if (/(water pump|radiator|fuel pump|wheel bearing|axle)/.test(text)) {
+                    if (/(water pump|radiator|fuel pump|timing)/.test(text)) {
+                        suggestedHours = 3.5;
+                        reason = 'Cooling, fuel pump, or timing work often takes 3.0–4.5 hrs — set to Major Repair ($70/hr) at 3.5 hrs as a starting guide.';
+                    } else if (/(wheel bearing|axle|cv\b|control arm|strut|shock|ball joint|tie rod)/.test(text)) {
                         suggestedHours = 2.5;
-                    } else if (/(strut|control arm|suspension|overheat)/.test(text)) {
-                        suggestedHours = 2.0;
+                        reason = 'Suspension, steering, or hub/axle work often takes 2.0–3.5 hrs (longer if rusted/seized) — set to Major Repair ($70/hr) at 2.5 hrs.';
                     } else {
-                        suggestedHours = 1.5;
+                        suggestedHours = 2.0;
+                        reason = 'Deeper engine/mechanical work often takes 1.5–3.0 hrs — set to Major Repair ($70/hr) at 2.0 hrs.';
                     }
-                    reason = 'Matches deeper mechanical/cooling/suspension or fuel work — suggested Major Repair ($70/hr) for ~' + suggestedHours.toFixed(1) + ' hrs.';
                 } else if (/(brake|pad|rotor|caliper)/.test(text)) {
                     tier = 30;
-                    suggestedHours = /(rotor|caliper)/.test(text) ? 2.0 : 1.5;
-                    reason = 'Matches brake service — estimated at Minor Repair ($30/hr) for ~' + suggestedHours.toFixed(1) + ' hrs.';
+                    if (/(rotor|caliper|grind|grinding)/.test(text)) {
+                        suggestedHours = 2.0;
+                        reason = 'Pad + rotor or caliper work typically runs 1.5–2.5 hrs depending on rust/hardware — set to Minor Repair ($30/hr) at 2.0 hrs.';
+                    } else {
+                        suggestedHours = 1.5;
+                        reason = 'Brake service typically runs 1.0–2.0 hrs — set to Minor Repair ($30/hr) at 1.5 hrs.';
+                    }
                 } else if (/(alternator|starter|serpentine|belt)/.test(text)) {
                     tier = 30;
-                    suggestedHours = /alternator/.test(text) ? 1.5 : 1.0;
-                    reason = 'Matches charging/starting/belt work — estimated at Minor Repair ($30/hr) for ~' + suggestedHours.toFixed(1) + ' hr(s).';
-                } else if (/(battery|jump|lockout|key locked|tire|flat|fuel|out of gas|winch|stuck|mud|ditch|prime|diesel)/.test(text)) {
+                    if (/alternator/.test(text)) {
+                        suggestedHours = 2.0;
+                        reason = 'Alternator replacement commonly takes 1.5–2.5 hrs depending on belt routing and tight clearance — set to Minor Repair ($30/hr) at 2.0 hrs.';
+                    } else if (/starter/.test(text)) {
+                        suggestedHours = 1.5;
+                        reason = 'Starter or belt work commonly takes 1.0–2.0 hrs — set to Minor Repair ($30/hr) at 1.5 hrs.';
+                    } else {
+                        suggestedHours = 1.0;
+                        reason = 'Serpentine belt/charging check typically runs ~1.0 hr — set to Minor Repair ($30/hr) at 1.0 hr.';
+                    }
+                } else if (/(winch|stuck|mud|ditch|snow|gravel|prime|diesel)/.test(text)) {
                     tier = 30;
-                    suggestedHours = /(winch|stuck|mud|ditch|prime|diesel)/.test(text) ? 1.0 : 0.5;
-                    reason = 'Matches roadside assist/recovery — estimated at Minor rate ($30/hr) for ~' + suggestedHours.toFixed(1) + ' hr(s).';
+                    suggestedHours = 1.0;
+                    reason = 'Winch-out recovery or diesel fuel priming typically starts around ~1.0 hr on-site (longer for tough angles or air-locked lines) — set to Minor rate ($30/hr) at 1.0 hr.';
+                } else if (/(battery|jump|lockout|key locked|tire|flat|fuel|out of gas)/.test(text)) {
+                    tier = 30;
+                    suggestedHours = 1.0;
+                    reason = 'Roadside assist (battery/jump, lockout, tire swap, or fuel delivery) typically starts around ~1.0 hr total dispatch/on-site time — set to Minor rate ($30/hr) at 1.0 hr.';
                 } else if (/(sensor|check engine|diagnostic|code|oil change|fluid|filter|spark)/.test(text)) {
                     tier = 30;
                     suggestedHours = 1.0;
-                    reason = 'Matches diagnostic/sensor/routine maintenance — estimated at Minor Repair ($30/hr) for ~1.0 hr.';
+                    reason = 'Diagnostics, sensors, or routine maintenance typically run ~1.0 hr (1.0–1.5 hrs if troubleshooting multiple codes) — set to Minor Repair ($30/hr) at 1.0 hr.';
                 }
 
                 if (rateSelect) rateSelect.value = String(tier);
@@ -1017,7 +1036,7 @@
                     hoursInput.value = String(clamped);
                 }
                 if (symptomInsight) {
-                    symptomInsight.innerHTML = '<span class="font-bold text-emerald-400">Suggested Estimate:</span> ' + escapeHtml(reason);
+                    symptomInsight.innerHTML = '<span class="font-bold text-emerald-400">Realistic Estimate Guide:</span> ' + escapeHtml(reason);
                 }
                 updateEstimate();
             }
