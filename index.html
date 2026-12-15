@@ -294,6 +294,33 @@
                 </div>
             </div>
 
+            <!-- Home Page Job Site Photo Spotlight (1 Photo at a Time, Every 5 Seconds, Pause on Hover) -->
+            <div id="home-job-photos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <span class="text-orange-600 font-bold uppercase tracking-wider text-xs sm:text-sm">In the Field</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 uppercase mt-0.5">
+                                Recent Job Site Photos
+                            </h2>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-semibold text-slate-600">
+                            <span id="home-photo-counter">Photo 0 of 0</span>
+                            <span id="home-photo-status" class="text-emerald-700 font-bold">&bull; Every 5s</span>
+                            <a href="#job-photos" data-page-link="job-photos" class="text-orange-600 hover:text-orange-700 font-extrabold underline">
+                                All Photos &amp; Upload
+                            </a>
+                        </div>
+                    </div>
+
+                    <div id="home-photo-stage" class="max-w-xl mx-auto">
+                        <p class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600 text-center">
+                            Loading job site photo...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Quick Page Navigation Cards on Home -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -710,16 +737,16 @@
                 <!-- Rotation Controls Bar -->
                 <div id="photo-rotator-controls" class="hidden mb-6 bg-white border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                     <div class="flex items-center gap-2">
-                        <button type="button" id="prev-photos-btn" aria-label="Previous job photos" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">
+                        <button type="button" id="prev-photos-btn" aria-label="Previous job photo" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">
                             <i class="fa-solid fa-chevron-left text-amber-400"></i> Previous
                         </button>
-                        <button type="button" id="next-photos-btn" aria-label="Next job photos" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">
+                        <button type="button" id="next-photos-btn" aria-label="Next job photo" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">
                             Next <i class="fa-solid fa-chevron-right text-amber-400"></i>
                         </button>
                     </div>
                     <div class="flex items-center gap-3 text-xs font-semibold text-slate-600">
-                        <span id="photo-range-indicator">Showing 1&ndash;3</span>
-                        <span id="photo-auto-status" class="text-emerald-700 font-bold">&bull; Auto-Rotating</span>
+                        <span id="photo-range-indicator">Photo 1 of 1</span>
+                        <span id="photo-auto-status" class="text-emerald-700 font-bold">&bull; Every 5s</span>
                     </div>
                 </div>
 
@@ -751,9 +778,9 @@
                     <p id="photo-upload-status" class="text-xs font-semibold mt-3 hidden"></p>
                 </div>
 
-                <!-- Photo Grid -->
-                <div id="job-photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <p class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600">
+                <!-- Single-Photo Grid -->
+                <div id="job-photos-grid" class="max-w-2xl mx-auto">
+                    <p class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600 text-center">
                         Loading job site photos...
                     </p>
                 </div>
@@ -1283,8 +1310,12 @@
                 });
             }
 
-            // Job Site Photos via Supabase Storage Bucket ("job-photos") + Auto-Rotation
+            // Job Site Photos via Supabase Storage Bucket ("job-photos") — 1 Photo at a Time, Every 5s, Pause on Hover
             const photoSection = document.getElementById('job-photos');
+            const homePhotoSection = document.getElementById('home-job-photos');
+            const homePhotoStage = document.getElementById('home-photo-stage');
+            const homePhotoCounter = document.getElementById('home-photo-counter');
+            const homePhotoStatus = document.getElementById('home-photo-status');
             const togglePhotoBtn = document.getElementById('toggle-photo-uploader-btn');
             const photoPanel = document.getElementById('photo-uploader-panel');
             const photoForm = document.getElementById('job-photo-form');
@@ -1297,8 +1328,8 @@
             const rangeIndicator = document.getElementById('photo-range-indicator');
             const autoStatusLabel = document.getElementById('photo-auto-status');
 
-            const PHOTOS_PER_VIEW = 3;
-            const ROTATION_INTERVAL_MS = 4500;
+            const PHOTOS_PER_VIEW = 1;
+            const ROTATION_INTERVAL_MS = 5000;
             let loadedPhotos = [];
             let photoStartIndex = 0;
             let rotationTimer = null;
@@ -1313,18 +1344,33 @@
             }
 
             function updateAutoStatusBadge() {
-                if (!autoStatusLabel) return;
-                if (loadedPhotos.length <= PHOTOS_PER_VIEW) {
-                    autoStatusLabel.textContent = loadedPhotos.length > 0 ? '\u2022 Showing All' : '';
-                    autoStatusLabel.className = 'text-slate-500 font-bold';
-                    return;
+                const isRotating = canAutoRotate();
+                const hasMultiple = loadedPhotos.length > PHOTOS_PER_VIEW;
+
+                if (autoStatusLabel) {
+                    if (!hasMultiple) {
+                        autoStatusLabel.textContent = loadedPhotos.length > 0 ? '\u2022 Single Photo' : '';
+                        autoStatusLabel.className = 'text-slate-500 font-bold';
+                    } else if (isRotating) {
+                        autoStatusLabel.textContent = '\u2022 Every 5s';
+                        autoStatusLabel.className = 'text-emerald-700 font-bold';
+                    } else {
+                        autoStatusLabel.textContent = '\u2022 Paused';
+                        autoStatusLabel.className = 'text-amber-700 font-bold';
+                    }
                 }
-                if (canAutoRotate()) {
-                    autoStatusLabel.textContent = '\u2022 Auto-Rotating';
-                    autoStatusLabel.className = 'text-emerald-700 font-bold';
-                } else {
-                    autoStatusLabel.textContent = '\u2022 Paused';
-                    autoStatusLabel.className = 'text-amber-700 font-bold';
+
+                if (homePhotoStatus) {
+                    if (!hasMultiple) {
+                        homePhotoStatus.textContent = loadedPhotos.length > 0 ? '\u2022 Single Photo' : '';
+                        homePhotoStatus.className = 'text-slate-500 font-bold';
+                    } else if (isRotating) {
+                        homePhotoStatus.textContent = '\u2022 Every 5s';
+                        homePhotoStatus.className = 'text-emerald-700 font-bold';
+                    } else {
+                        homePhotoStatus.textContent = '\u2022 Paused on Hover';
+                        homePhotoStatus.className = 'text-amber-700 font-bold';
+                    }
                 }
             }
 
@@ -1345,60 +1391,62 @@
                 updateAutoStatusBadge();
             }
 
-            function getVisiblePhotos() {
-                const total = loadedPhotos.length;
-                if (total <= PHOTOS_PER_VIEW) {
-                    return loadedPhotos.map(function (photo, idx) {
-                        return { photo: photo, position: idx + 1 };
-                    });
-                }
-                const count = Math.min(PHOTOS_PER_VIEW, total);
-                const items = [];
-                for (let i = 0; i < count; i++) {
-                    const idx = (photoStartIndex + i) % total;
-                    items.push({ photo: loadedPhotos[idx], position: idx + 1 });
-                }
-                return items;
+            function buildSinglePhotoCard(item) {
+                return (
+                    '<figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-all duration-300">' +
+                        '<div class="aspect-[4/3] bg-slate-900 overflow-hidden">' +
+                            '<img src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.caption) + '" loading="lazy" class="w-full h-full object-cover">' +
+                        '</div>' +
+                        '<figcaption class="p-4 text-sm font-semibold text-slate-800">' + escapeHtml(item.caption) + '</figcaption>' +
+                    '</figure>'
+                );
             }
 
             function renderPhotoBatch() {
-                if (!photosGrid) return;
                 const total = loadedPhotos.length;
 
                 if (total === 0) {
                     if (rotatorControls) rotatorControls.classList.add('hidden');
-                    photosGrid.innerHTML = '<p class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600">No job site photos uploaded yet. Use <strong>Owner Photo Upload</strong> to add photos from the field.</p>';
+                    if (photosGrid) {
+                        photosGrid.innerHTML = '<p class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600 text-center">No job site photos uploaded yet. Use <strong>Owner Photo Upload</strong> to add photos from the field.</p>';
+                    }
+                    if (homePhotoStage) {
+                        homePhotoStage.innerHTML = '<p class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600 text-center">No job site photos uploaded yet. Visit <a href="#job-photos" data-page-link="job-photos" class="font-bold text-orange-600 underline">Job Photos</a> to upload one.</p>';
+                        homePhotoStage.querySelectorAll('[data-page-link]').forEach(function (link) {
+                            link.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                showPage(link.getAttribute('data-page-link'), true);
+                            });
+                        });
+                    }
+                    if (homePhotoCounter) homePhotoCounter.textContent = 'Photo 0 of 0';
+                    updateAutoStatusBadge();
                     return;
                 }
 
+                const currentIdx = ((photoStartIndex % total) + total) % total;
+                const currentPhoto = loadedPhotos[currentIdx];
+                const labelText = 'Photo ' + (currentIdx + 1) + ' of ' + total;
+
                 if (rotatorControls) {
                     rotatorControls.classList.toggle('hidden', total <= 1);
-                    if (prevPhotosBtn) prevPhotosBtn.disabled = total <= PHOTOS_PER_VIEW;
-                    if (nextPhotosBtn) nextPhotosBtn.disabled = total <= PHOTOS_PER_VIEW;
+                    if (prevPhotosBtn) prevPhotosBtn.disabled = total <= 1;
+                    if (nextPhotosBtn) nextPhotosBtn.disabled = total <= 1;
                 }
-
-                const visibleItems = getVisiblePhotos();
                 if (rangeIndicator) {
-                    if (total <= PHOTOS_PER_VIEW) {
-                        rangeIndicator.textContent = 'Showing 1\u2013' + total + ' of ' + total;
-                    } else {
-                        const firstPos = visibleItems[0].position;
-                        const lastPos = visibleItems[visibleItems.length - 1].position;
-                        rangeIndicator.textContent = 'Showing ' + firstPos + '\u2013' + lastPos + ' of ' + total;
-                    }
+                    rangeIndicator.textContent = labelText;
+                }
+                if (homePhotoCounter) {
+                    homePhotoCounter.textContent = labelText;
                 }
 
-                photosGrid.innerHTML = visibleItems.map(function (entry) {
-                    const item = entry.photo;
-                    return (
-                        '<figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-all duration-300">' +
-                            '<div class="aspect-[4/3] bg-slate-900 overflow-hidden">' +
-                                '<img src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.caption) + '" loading="lazy" class="w-full h-full object-cover">' +
-                            '</div>' +
-                            '<figcaption class="p-4 text-sm font-semibold text-slate-800">' + escapeHtml(item.caption) + '</figcaption>' +
-                        '</figure>'
-                    );
-                }).join('');
+                const cardHtml = buildSinglePhotoCard(currentPhoto);
+                if (photosGrid) {
+                    photosGrid.innerHTML = cardHtml;
+                }
+                if (homePhotoStage) {
+                    homePhotoStage.innerHTML = cardHtml;
+                }
 
                 updateAutoStatusBadge();
             }
@@ -1412,38 +1460,39 @@
 
             if (prevPhotosBtn) {
                 prevPhotosBtn.addEventListener('click', function () {
-                    advancePhotoBatch(-PHOTOS_PER_VIEW);
+                    advancePhotoBatch(-1);
                     startPhotoRotation();
                 });
             }
 
             if (nextPhotosBtn) {
                 nextPhotosBtn.addEventListener('click', function () {
-                    advancePhotoBatch(PHOTOS_PER_VIEW);
+                    advancePhotoBatch(1);
                     startPhotoRotation();
                 });
             }
 
-            if (photoSection) {
-                photoSection.addEventListener('mouseenter', function () {
+            [photoSection, homePhotoSection].forEach(function (container) {
+                if (!container) return;
+                container.addEventListener('mouseenter', function () {
                     isHoverOrFocusPaused = true;
                     stopPhotoRotation();
                 });
-                photoSection.addEventListener('mouseleave', function () {
+                container.addEventListener('mouseleave', function () {
                     isHoverOrFocusPaused = false;
                     startPhotoRotation();
                 });
-                photoSection.addEventListener('focusin', function () {
+                container.addEventListener('focusin', function () {
                     isHoverOrFocusPaused = true;
                     stopPhotoRotation();
                 });
-                photoSection.addEventListener('focusout', function (e) {
-                    if (!photoSection.contains(e.relatedTarget)) {
+                container.addEventListener('focusout', function (e) {
+                    if (!container.contains(e.relatedTarget)) {
                         isHoverOrFocusPaused = false;
                         startPhotoRotation();
                     }
                 });
-            }
+            });
 
             if (togglePhotoBtn && photoPanel) {
                 togglePhotoBtn.addEventListener('click', function () {
@@ -1472,11 +1521,15 @@
             }
 
             async function loadJobPhotos() {
-                if (!photosGrid) return;
                 if (!supabaseClient) {
                     stopPhotoRotation();
                     if (rotatorControls) rotatorControls.classList.add('hidden');
-                    photosGrid.innerHTML = '<p class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-600">Supabase client unavailable.</p>';
+                    if (photosGrid) {
+                        photosGrid.innerHTML = '<p class="bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-600 text-center">Supabase client unavailable.</p>';
+                    }
+                    if (homePhotoStage) {
+                        homePhotoStage.innerHTML = '<p class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-sm text-slate-600 text-center">Supabase client unavailable.</p>';
+                    }
                     return;
                 }
 
@@ -1488,7 +1541,10 @@
                     loadedPhotos = [];
                     stopPhotoRotation();
                     if (rotatorControls) rotatorControls.classList.add('hidden');
-                    photosGrid.innerHTML = '<p class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-600">Job site photo bucket (<strong>' + escapeHtml(PHOTO_BUCKET) + '</strong>) is ready to connect in Supabase Storage.</p>';
+                    const fallbackMsg = '<p class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-sm text-slate-600 text-center">Job site photo bucket (<strong>' + escapeHtml(PHOTO_BUCKET) + '</strong>) is ready to connect in Supabase Storage.</p>';
+                    if (photosGrid) photosGrid.innerHTML = fallbackMsg;
+                    if (homePhotoStage) homePhotoStage.innerHTML = fallbackMsg;
+                    if (homePhotoCounter) homePhotoCounter.textContent = 'Photo 0 of 0';
                     return;
                 }
 
