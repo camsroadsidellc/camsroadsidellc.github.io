@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,12 +64,19 @@
                 radial-gradient(circle at 25% 80%, rgba(245, 158, 11, 0.08), transparent 60%),
                 linear-gradient(135deg, #090d16 0%, #05070c 52%, #0d0a07 100%);
         }
+        .page-view {
+            animation: pageFadeIn 0.2s ease-out;
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         input[type="range"] {
             touch-action: pan-y;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 pb-24 sm:pb-0">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 pb-24 sm:pb-0 flex flex-col min-h-screen">
 
     <!-- Top Emergency & Scheduling Alert Bar -->
     <div class="bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold py-2 px-3 sm:px-4 text-center">
@@ -91,7 +98,7 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between min-h-[4.5rem] sm:min-h-[5.5rem] py-2 gap-2">
                 <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0" title="Cams Roadside LLC - Home">
+                <a href="#home" data-page-link="home" class="flex items-center gap-2.5 sm:gap-3 group min-w-0" title="Cams Roadside LLC - Home">
                     <div class="brand-logo-slot logo-pure-black relative w-11 h-11 sm:w-16 sm:h-16 rounded-xl border border-slate-800 flex items-center justify-center shadow-lg overflow-hidden group-hover:scale-105 transition-transform shrink-0">
                         <img
                             src="./logo.png"
@@ -143,14 +150,15 @@
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center space-x-5 text-sm font-semibold text-slate-300">
-                    <a href="#services" class="hover:text-amber-400 transition py-2">Services</a>
-                    <a href="#pricing" class="hover:text-amber-400 transition py-2">Rates &amp; Estimator</a>
-                    <a href="#family-owned" class="hover:text-amber-400 transition py-2">Our Family</a>
-                    <a href="#job-photos" class="hover:text-amber-400 transition py-2">Job Photos</a>
-                    <a href="#service-area" class="hover:text-amber-400 transition py-2">Service Area</a>
-                    <a href="#reviews" class="hover:text-amber-400 transition py-2">Reviews</a>
-                    <a href="#request-help" class="hover:text-amber-400 transition py-2">Request Help</a>
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 text-xs xl:text-sm font-semibold text-slate-300">
+                    <a href="#home" data-page-link="home" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Home</a>
+                    <a href="#services" data-page-link="services" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Services</a>
+                    <a href="#pricing" data-page-link="pricing" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Rates &amp; Estimator</a>
+                    <a href="#team" data-page-link="team" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Meet the Team</a>
+                    <a href="#job-photos" data-page-link="job-photos" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Job Photos</a>
+                    <a href="#service-area" data-page-link="service-area" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Service Area</a>
+                    <a href="#reviews" data-page-link="reviews" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Reviews</a>
+                    <a href="#request-help" data-page-link="request-help" class="nav-tab px-2.5 py-2 rounded-lg hover:text-amber-400 transition">Request Help</a>
                 </nav>
 
                 <!-- CTA & Mobile Menu Toggle -->
@@ -174,118 +182,158 @@
         </div>
 
         <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-slate-950 border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
-            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Roadside &amp; Repair Services</a>
-            <a href="#pricing" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Rates &amp; Smart Estimator</a>
-            <a href="#family-owned" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Family Owned &amp; Operated</a>
-            <a href="#job-photos" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Job Site Photos</a>
-            <a href="#service-area" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Central Ohio Service Area</a>
-            <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Customer Reviews</a>
-            <a href="#request-help" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold bg-slate-900 text-amber-400 border border-slate-800">Dispatch &amp; Scheduling Form</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-950 border-t border-slate-800 px-4 pt-3 pb-6 space-y-1.5">
+            <a href="#home" data-page-link="home" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Home</a>
+            <a href="#services" data-page-link="services" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Roadside &amp; Repair Services</a>
+            <a href="#pricing" data-page-link="pricing" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Rates &amp; Smart Estimator</a>
+            <a href="#team" data-page-link="team" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Meet the Team</a>
+            <a href="#job-photos" data-page-link="job-photos" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Job Site Photos</a>
+            <a href="#service-area" data-page-link="service-area" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Central Ohio Service Area</a>
+            <a href="#reviews" data-page-link="reviews" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-900 hover:text-amber-400">Customer Reviews</a>
+            <a href="#request-help" data-page-link="request-help" class="mobile-link nav-tab block px-4 py-3 rounded-xl text-base font-bold bg-slate-900 text-amber-400 border border-slate-800">Dispatch &amp; Scheduling Form</a>
         </div>
     </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="relative hero-smooth-bg text-white overflow-hidden border-b border-slate-900">
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-orange-400/40 text-orange-400 text-xs sm:text-sm font-bold tracking-wide uppercase">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                            Family Owned &bull; Richwood &amp; Central Ohio
-                        </div>
-
-                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.08]">
-                            Roadside Assistance &amp; <span class="text-orange-400">Mobile Mechanic</span> Built for Central Ohio
-                        </h1>
-
-                        <p class="text-base sm:text-lg font-bold text-orange-400 tracking-wide uppercase">
-                            &ldquo;Rain or Shine, We Will Be There Anytime&rdquo;
-                        </p>
-
-                        <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                            From emergency jump starts, lockouts, flat tires, fuel delivery, winch-outs/recovery, and heavy-duty diesel priming to driveway &amp; workplace repairs—your <strong class="text-white">first 10 travel miles are FREE</strong>.
-                        </p>
-
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-                            <a href="tel:9375075650" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-xl shadow-amber-400/20 transition transform hover:-translate-y-0.5">
-                                <i class="fa-solid fa-phone-volume text-lg"></i>
-                                <div class="text-left leading-tight">
-                                    <span class="block text-[11px] uppercase tracking-wider font-extrabold opacity-85">Emergency Roadside Dispatch</span>
-                                    <span class="block text-base sm:text-lg">(937) 507-5650</span>
-                                </div>
-                            </a>
-                            <a href="tel:9375075609" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5">
-                                <i class="fa-solid fa-calendar-check text-orange-400 text-lg"></i>
-                                <div class="text-left leading-tight">
-                                    <span class="block text-[11px] uppercase tracking-wider text-orange-400 font-bold">Scheduling &amp; Appointments</span>
-                                    <span class="block text-base sm:text-lg">(937) 507-5609</span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400 pt-1">
-                            <span><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>First 10 Travel Miles FREE</span>
-                            <span><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Minor Repairs $30/hr &bull; Major $70/hr</span>
-                            <span><i class="fa-solid fa-circle-info text-orange-400 mr-1.5"></i>Recovery &amp; Roadside (No Heavy Towing)</span>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-5">
-                        <div class="logo-pure-black border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl">
-                            <div class="brand-logo-slot logo-pure-black w-full max-w-[340px] aspect-square mx-auto rounded-2xl flex items-center justify-center overflow-hidden">
-                                <img
-                                    src="./logo.png"
-                                    alt="Cams Roadside LLC Official Logo"
-                                    class="w-full h-full object-contain p-2"
-                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                                >
-                                <svg class="hidden w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Official Shield Badge">
-                                    <defs>
-                                        <linearGradient id="heroShieldFill" x1="200" y1="54" x2="200" y2="338" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#141416"/>
-                                            <stop offset="55%" stop-color="#09090b"/>
-                                            <stop offset="100%" stop-color="#020203"/>
-                                        </linearGradient>
-                                        <linearGradient id="heroChrome" x1="50" y1="50" x2="350" y2="340" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#f8fafc"/>
-                                            <stop offset="22%" stop-color="#94a3b8"/>
-                                            <stop offset="48%" stop-color="#ffffff"/>
-                                            <stop offset="72%" stop-color="#64748b"/>
-                                            <stop offset="100%" stop-color="#e2e8f0"/>
-                                        </linearGradient>
-                                        <linearGradient id="heroOrange" x1="60" y1="150" x2="340" y2="320" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#fb923c"/>
-                                            <stop offset="55%" stop-color="#f97316"/>
-                                            <stop offset="100%" stop-color="#ea580c"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <rect width="400" height="400" fill="#000000"/>
-                                    <path d="M200 54 C142 54 96 68 62 88 L86 116 L86 176 C86 246 134 298 200 338 C266 298 314 246 314 176 L314 116 L338 88 C304 68 258 54 200 54 Z" fill="url(#heroChrome)"/>
-                                    <path d="M200 64 C148 64 105 77 75 94 L95 119 L95 176 C95 240 139 289 200 326 C261 289 305 240 305 176 L305 119 L325 94 C295 77 252 64 200 64 Z" fill="url(#heroShieldFill)" stroke="#1e293b" stroke-width="2"/>
-                                    <polygon points="48,179 352,179 332,186 68,186" fill="url(#heroOrange)"/>
-                                    <g transform="translate(200, 214)" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="31" letter-spacing="1.2">
-                                        <text x="0" y="3.5" fill="#ea580c">CAMS ROADSIDE LLC</text>
-                                        <text x="0" y="0" fill="url(#heroChrome)" stroke="#09090b" stroke-width="1.2" paint-order="stroke fill">CAMS ROADSIDE LLC</text>
-                                    </g>
-                                    <polygon points="68,223 332,223 352,230 48,230" fill="url(#heroOrange)"/>
-                                    <text x="200" y="248" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
-                                </svg>
+    <main class="flex-1">
+        <!-- PAGE 1: HOME -->
+        <section id="home" data-page="home" class="page-view">
+            <div class="relative hero-smooth-bg text-white overflow-hidden border-b border-slate-900">
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+                    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-orange-400/40 text-orange-400 text-xs sm:text-sm font-bold tracking-wide uppercase">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                Family Owned &bull; Richwood &amp; Central Ohio
                             </div>
 
-                            <div class="mt-4 pt-4 border-t border-slate-900 flex items-center justify-between gap-2">
-                                <span class="text-xs font-semibold text-slate-400">Official Cams Roadside LLC Emblem</span>
-                                <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-shield-halved mr-1"></i>Family Owned &amp; Operated</span>
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.08]">
+                                Roadside Assistance &amp; <span class="text-orange-400">Mobile Mechanic</span> Built for Central Ohio
+                            </h1>
+
+                            <p class="text-base sm:text-lg font-bold text-orange-400 tracking-wide uppercase">
+                                &ldquo;Rain or Shine, We Will Be There Anytime&rdquo;
+                            </p>
+
+                            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                From emergency jump starts, lockouts, flat tires, fuel delivery, winch-outs/recovery, and heavy-duty diesel priming to driveway &amp; workplace repairs—your <strong class="text-white">first 10 travel miles are FREE</strong>.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                                <a href="tel:9375075650" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-xl shadow-amber-400/20 transition transform hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-phone-volume text-lg"></i>
+                                    <div class="text-left leading-tight">
+                                        <span class="block text-[11px] uppercase tracking-wider font-extrabold opacity-85">Emergency Roadside Dispatch</span>
+                                        <span class="block text-base sm:text-lg">(937) 507-5650</span>
+                                    </div>
+                                </a>
+                                <a href="tel:9375075609" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold px-6 py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-calendar-check text-orange-400 text-lg"></i>
+                                    <div class="text-left leading-tight">
+                                        <span class="block text-[11px] uppercase tracking-wider text-orange-400 font-bold">Scheduling &amp; Appointments</span>
+                                        <span class="block text-base sm:text-lg">(937) 507-5609</span>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400 pt-1">
+                                <span><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>First 10 Travel Miles FREE</span>
+                                <span><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Minor Repairs $30/hr &bull; Major $70/hr</span>
+                                <span><i class="fa-solid fa-circle-info text-orange-400 mr-1.5"></i>Recovery &amp; Roadside (No Heavy Towing)</span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="logo-pure-black border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl">
+                                <div class="brand-logo-slot logo-pure-black w-full max-w-[340px] aspect-square mx-auto rounded-2xl flex items-center justify-center overflow-hidden">
+                                    <img
+                                        src="./logo.png"
+                                        alt="Cams Roadside LLC Official Logo"
+                                        class="w-full h-full object-contain p-2"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <svg class="hidden w-full h-full" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cams Roadside LLC Official Shield Badge">
+                                        <defs>
+                                            <linearGradient id="heroShieldFill" x1="200" y1="54" x2="200" y2="338" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#141416"/>
+                                                <stop offset="55%" stop-color="#09090b"/>
+                                                <stop offset="100%" stop-color="#020203"/>
+                                            </linearGradient>
+                                            <linearGradient id="heroChrome" x1="50" y1="50" x2="350" y2="340" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#f8fafc"/>
+                                                <stop offset="22%" stop-color="#94a3b8"/>
+                                                <stop offset="48%" stop-color="#ffffff"/>
+                                                <stop offset="72%" stop-color="#64748b"/>
+                                                <stop offset="100%" stop-color="#e2e8f0"/>
+                                            </linearGradient>
+                                            <linearGradient id="heroOrange" x1="60" y1="150" x2="340" y2="320" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#fb923c"/>
+                                                <stop offset="55%" stop-color="#f97316"/>
+                                                <stop offset="100%" stop-color="#ea580c"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="400" height="400" fill="#000000"/>
+                                        <path d="M200 54 C142 54 96 68 62 88 L86 116 L86 176 C86 246 134 298 200 338 C266 298 314 246 314 176 L314 116 L338 88 C304 68 258 54 200 54 Z" fill="url(#heroChrome)"/>
+                                        <path d="M200 64 C148 64 105 77 75 94 L95 119 L95 176 C95 240 139 289 200 326 C261 289 305 240 305 176 L305 119 L325 94 C295 77 252 64 200 64 Z" fill="url(#heroShieldFill)" stroke="#1e293b" stroke-width="2"/>
+                                        <polygon points="48,179 352,179 332,186 68,186" fill="url(#heroOrange)"/>
+                                        <g transform="translate(200, 214)" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="31" letter-spacing="1.2">
+                                            <text x="0" y="3.5" fill="#ea580c">CAMS ROADSIDE LLC</text>
+                                            <text x="0" y="0" fill="url(#heroChrome)" stroke="#09090b" stroke-width="1.2" paint-order="stroke fill">CAMS ROADSIDE LLC</text>
+                                        </g>
+                                        <polygon points="68,223 332,223 352,230 48,230" fill="url(#heroOrange)"/>
+                                        <text x="200" y="248" text-anchor="middle" fill="#fb923c" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="0.8">RAIN OR SHINE, WE WILL BE THERE ANYTIME</text>
+                                    </svg>
+                                </div>
+
+                                <div class="mt-4 pt-4 border-t border-slate-900 flex items-center justify-between gap-2">
+                                    <span class="text-xs font-semibold text-slate-400">Official Cams Roadside LLC Emblem</span>
+                                    <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-shield-halved mr-1"></i>Family Owned &amp; Operated</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Quick Page Navigation Cards on Home -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <a href="#services" data-page-link="services" class="group bg-white border border-slate-200 hover:border-orange-400 rounded-2xl p-6 shadow-sm transition">
+                        <div class="w-11 h-11 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-truck-pickup"></i>
+                        </div>
+                        <h2 class="font-display text-xl font-bold text-slate-900 uppercase group-hover:text-orange-600 transition">Services &rarr;</h2>
+                        <p class="text-sm text-slate-600 mt-1.5">Jump starts, lockouts, flat tires, fuel delivery, winch-outs, diesel priming &amp; mobile repairs.</p>
+                    </a>
+
+                    <a href="#pricing" data-page-link="pricing" class="group bg-white border border-slate-200 hover:border-orange-400 rounded-2xl p-6 shadow-sm transition">
+                        <div class="w-11 h-11 rounded-xl bg-slate-950 text-emerald-400 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <h2 class="font-display text-xl font-bold text-slate-900 uppercase group-hover:text-orange-600 transition">Rates &amp; Estimator &rarr;</h2>
+                        <p class="text-sm text-slate-600 mt-1.5">$30/hr minor &bull; $70/hr major &bull; First 10 miles free. Estimate labor &amp; mileage instantly.</p>
+                    </a>
+
+                    <a href="#team" data-page-link="team" class="group bg-white border border-slate-200 hover:border-orange-400 rounded-2xl p-6 shadow-sm transition">
+                        <div class="w-11 h-11 rounded-xl bg-slate-950 text-orange-400 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h2 class="font-display text-xl font-bold text-slate-900 uppercase group-hover:text-orange-600 transition">Meet the Team &rarr;</h2>
+                        <p class="text-sm text-slate-600 mt-1.5">Meet Cameryn Ellis and Katelynn Nelson—local, neighborly service in Richwood &amp; Central Ohio.</p>
+                    </a>
+
+                    <a href="#request-help" data-page-link="request-help" class="group bg-slate-950 border border-slate-800 hover:border-amber-400 rounded-2xl p-6 shadow-sm text-white transition">
+                        <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-comment-sms"></i>
+                        </div>
+                        <h2 class="font-display text-xl font-bold text-amber-400 uppercase">Request Help &rarr;</h2>
+                        <p class="text-sm text-slate-300 mt-1.5">Call or text dispatch directly with your vehicle, service needed, and location pre-filled.</p>
+                    </a>
+                </div>
+            </div>
         </section>
 
-        <!-- Services Section -->
-        <section id="services" class="py-16 sm:py-20 bg-white">
+        <!-- PAGE 2: SERVICES -->
+        <section id="services" data-page="services" class="page-view hidden py-14 sm:py-20 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
                     <span class="text-orange-600 font-bold uppercase tracking-wider text-sm">Services</span>
@@ -320,7 +368,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Fast, safe jump starts for dead or weak batteries along with quick battery &amp; charging checks.
                             </p>
-                            <a href="#request-help" data-service="Jump Starts" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Jump Starts" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Request Jump Start <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -333,7 +381,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Damage-free vehicle entry when your keys are locked inside your car, pickup, or work truck.
                             </p>
-                            <a href="#request-help" data-service="Vehicle Lockouts" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Vehicle Lockouts" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Request Lockout Help <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -346,7 +394,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Roadside spare tire installation, lug nut torque check, and tire inflation so you can get safely back on the road.
                             </p>
-                            <a href="#request-help" data-service="Flat Tire Changes" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Flat Tire Changes" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Request Tire Help <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -359,7 +407,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Out of gas or diesel? We bring emergency fuel directly to your stranded location anywhere in our service area.
                             </p>
-                            <a href="#request-help" data-service="Emergency Fuel Delivery" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Emergency Fuel Delivery" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Request Fuel Delivery <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -372,7 +420,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Stuck in mud, snow, gravel, or a ditch? Light/medium winch-out recovery to get you pulled back onto solid ground.
                             </p>
-                            <a href="#request-help" data-service="Winch-Outs & Recovery" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Winch-Outs & Recovery" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Request Winch-Out <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -385,7 +433,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Air-locked fuel lines or run-dry diesel systems primed on-site for semi-trucks, box trucks, and farm/work rigs.
                             </p>
-                            <a href="#request-help" data-service="Heavy-Duty Diesel Priming" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Heavy-Duty Diesel Priming" data-line="emergency" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Request Diesel Priming <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -418,7 +466,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 On-site battery replacement, alternator swaps, starter installations, and serpentine belts in your driveway or parking lot.
                             </p>
-                            <a href="#request-help" data-service="Batteries, Alternators & Starters" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Batteries, Alternators & Starters" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Schedule Repair <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -434,7 +482,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Brake pads/rotors, sensors, fluids, filters, and diagnostic troubleshooting without waiting weeks at a shop.
                             </p>
-                            <a href="#request-help" data-service="Brakes, Sensors & Maintenance" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Brakes, Sensors & Maintenance" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Schedule Repair <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -450,7 +498,7 @@
                             <p class="text-slate-600 text-sm leading-relaxed mb-4">
                                 Water pumps, radiators, suspension components, fuel system repairs, and deeper mechanical work billed at $70/hr labor.
                             </p>
-                            <a href="#request-help" data-service="Major Mechanical Repairs" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
+                            <a href="#request-help" data-page-link="request-help" data-service="Major Mechanical Repairs" data-line="scheduling" class="quick-select-service inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-700 py-1">
                                 Request Estimate <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                             </a>
                         </div>
@@ -459,8 +507,8 @@
             </div>
         </section>
 
-        <!-- Pricing & Smart Symptom Estimator Section -->
-        <section id="pricing" class="py-16 sm:py-20 bg-slate-900 text-white">
+        <!-- PAGE 3: PRICING & SMART SYMPTOM ESTIMATOR -->
+        <section id="pricing" data-page="pricing" class="page-view hidden py-14 sm:py-20 bg-slate-900 text-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
                     <span class="text-amber-400 font-bold uppercase tracking-wider text-sm">Transparent Pricing &amp; Smart Labor Guide</span>
@@ -574,13 +622,13 @@
             </div>
         </section>
 
-        <!-- Family-Owned & Operated Spotlight Section -->
-        <section id="family-owned" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <!-- PAGE 4: MEET THE TEAM -->
+        <section id="team" data-page="team" class="page-view hidden py-14 sm:py-20 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <span class="text-orange-600 font-bold uppercase tracking-wider text-sm">Family Owned &amp; Operated</span>
                     <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 uppercase mt-2">
-                        A Local Family Team You Can Count On
+                        Meet the Team You Can Count On
                     </h2>
                     <p class="text-slate-600 mt-3 text-base sm:text-lg">
                         When you call Cams Roadside LLC, you get real people right here in our community—steady, unhurried, and neighborly service without big-company runarounds.
@@ -588,34 +636,42 @@
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-8 mb-8">
-                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 shadow-sm">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-14 h-14 rounded-2xl bg-slate-950 text-amber-400 flex items-center justify-center text-2xl flex-shrink-0">
-                                <i class="fa-solid fa-wrench"></i>
-                            </div>
-                            <div>
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Owner &amp; Lead Technician</span>
-                                <h3 class="font-display text-2xl font-bold text-slate-900 uppercase">Cameryn Ellis</h3>
-                            </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-slate-950 text-amber-400 flex items-center justify-center text-3xl flex-shrink-0 overflow-hidden border-2 border-slate-200 shadow-md">
+                            <img
+                                src="./cameryn.jpg"
+                                alt="Cameryn Ellis, Owner & Lead Technician"
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <i class="hidden fa-solid fa-wrench"></i>
                         </div>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                            Out on the road and in your driveway handling emergency jump starts, lockouts, flat tires, winch-out recoveries, diesel priming, diagnostics, and mobile repairs with care and straight talk.
-                        </p>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Owner &amp; Lead Technician</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 uppercase mt-0.5 mb-2">Cameryn Ellis</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Out on the road and in your driveway handling emergency jump starts, lockouts, flat tires, winch-out recoveries, diesel priming, diagnostics, and mobile repairs with care and straight talk.
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 shadow-sm">
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-14 h-14 rounded-2xl bg-slate-950 text-orange-400 flex items-center justify-center text-2xl flex-shrink-0">
-                                <i class="fa-solid fa-headset"></i>
-                            </div>
-                            <div>
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Lead Dispatcher &amp; Operations</span>
-                                <h3 class="font-display text-2xl font-bold text-slate-900 uppercase">Katelynn Nelson</h3>
-                            </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-slate-950 text-orange-400 flex items-center justify-center text-3xl flex-shrink-0 overflow-hidden border-2 border-slate-200 shadow-md">
+                            <img
+                                src="./katelynn.jpg"
+                                alt="Katelynn Nelson, Lead Dispatcher & Operations"
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <i class="hidden fa-solid fa-headset"></i>
                         </div>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                            Keeping dispatch organized, answering calls and texts, coordinating ETAs, and helping schedule mobile mechanic appointments so you stay informed from the moment you reach out.
-                        </p>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Lead Dispatcher &amp; Operations</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 uppercase mt-0.5 mb-2">Katelynn Nelson</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Keeping dispatch organized, answering calls and texts, coordinating ETAs, and helping schedule mobile mechanic appointments so you stay informed from the moment you reach out.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
@@ -626,15 +682,15 @@
                             Whether it&rsquo;s a quick roadside rescue in the rain or a scheduled repair at your home or job site, we treat your vehicle and your time the way we want our own family treated.
                         </p>
                     </div>
-                    <a href="#request-help" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl text-sm whitespace-nowrap transition">
+                    <a href="#request-help" data-page-link="request-help" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl text-sm whitespace-nowrap transition">
                         Reach Our Dispatch Team <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- Job Site Photo Gallery ("In the Field") Section -->
-        <section id="job-photos" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+        <!-- PAGE 5: JOB SITE PHOTOS -->
+        <section id="job-photos" data-page="job-photos" class="page-view hidden py-14 sm:py-20 bg-slate-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                     <div>
@@ -704,8 +760,8 @@
             </div>
         </section>
 
-        <!-- Expanded Service Area Section -->
-        <section id="service-area" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <!-- PAGE 6: SERVICE AREA -->
+        <section id="service-area" data-page="service-area" class="page-view hidden py-14 sm:py-20 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <span class="text-orange-600 font-bold uppercase tracking-wider text-sm">Wide Local Coverage Circle</span>
@@ -713,7 +769,7 @@
                         Serving Richwood &amp; Surrounding Communities
                     </h2>
                     <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                        Headquartered in Richwood and covering a wide circle across Union County and neighboring Central Ohio towns—rain or shine.
+                        Headquartered in Richwood and covering a wide circle across Union County and neighboring Central Ohio towns—rain or shine. First 10 travel miles are FREE.
                     </p>
                 </div>
 
@@ -749,8 +805,8 @@
             </div>
         </section>
 
-        <!-- Customer Reviews (0-5 Stars) Section -->
-        <section id="reviews" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <!-- PAGE 7: REVIEWS -->
+        <section id="reviews" data-page="reviews" class="page-view hidden py-14 sm:py-20 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                     <div>
@@ -830,8 +886,8 @@
             </div>
         </section>
 
-        <!-- Request Help / Dispatch & Scheduling Form (Call + Text Options) -->
-        <section id="request-help" class="py-16 sm:py-20 bg-slate-50">
+        <!-- PAGE 8: REQUEST HELP / DISPATCH & SCHEDULING -->
+        <section id="request-help" data-page="request-help" class="page-view hidden py-14 sm:py-20 bg-slate-50">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg">
                     <div class="text-center mb-8">
@@ -910,7 +966,7 @@
     <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-10 px-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div>
-                <span class="font-serifLogo font-bold text-white uppercase">Cams Roadside LLC</span> &bull; Family Owned &bull; Richwood &amp; Central Ohio
+                <a href="#home" data-page-link="home" class="font-serifLogo font-bold text-white uppercase hover:text-amber-400 transition">Cams Roadside LLC</a> &bull; Family Owned &bull; Richwood &amp; Central Ohio
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="tel:9375075650" class="text-amber-400 hover:underline font-bold">Emergency: (937) 507-5650</a>
@@ -924,7 +980,7 @@
         <a href="tel:9375075650" class="flex-1 inline-flex items-center justify-center gap-2 bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs">
             <i class="fa-solid fa-phone-volume"></i> Emergency Call
         </a>
-        <a href="#request-help" class="flex-1 inline-flex items-center justify-center gap-2 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs border border-slate-700">
+        <a href="#request-help" data-page-link="request-help" class="flex-1 inline-flex items-center justify-center gap-2 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs border border-slate-700">
             <i class="fa-solid fa-comment-sms text-amber-400"></i> Call or Text
         </a>
     </div>
@@ -949,12 +1005,64 @@
                 menuBtn.addEventListener('click', function () {
                     mobileMenu.classList.toggle('hidden');
                 });
-                document.querySelectorAll('.mobile-link').forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        mobileMenu.classList.add('hidden');
-                    });
-                });
             }
+
+            // Single-File Multi-Page Router
+            const pageViews = document.querySelectorAll('[data-page]');
+            const pageLinks = document.querySelectorAll('[data-page-link]');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const validPages = Array.from(pageViews).map(function (el) {
+                return el.getAttribute('data-page');
+            });
+
+            function showPage(pageId, updateHash) {
+                const targetPage = validPages.includes(pageId) ? pageId : 'home';
+
+                pageViews.forEach(function (view) {
+                    if (view.getAttribute('data-page') === targetPage) {
+                        view.classList.remove('hidden');
+                    } else {
+                        view.classList.add('hidden');
+                    }
+                });
+
+                navTabs.forEach(function (tab) {
+                    const isMatch = tab.getAttribute('data-page-link') === targetPage;
+                    tab.classList.toggle('text-amber-400', isMatch);
+                    tab.classList.toggle('bg-slate-900', isMatch);
+                });
+
+                if (mobileMenu) {
+                    mobileMenu.classList.add('hidden');
+                }
+
+                if (updateHash) {
+                    const newHash = '#' + targetPage;
+                    if (window.location.hash !== newHash) {
+                        history.pushState(null, '', newHash);
+                    }
+                }
+
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            pageLinks.forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    const target = link.getAttribute('data-page-link');
+                    if (target) {
+                        e.preventDefault();
+                        showPage(target, true);
+                    }
+                });
+            });
+
+            window.addEventListener('hashchange', function () {
+                const hashPage = window.location.hash.replace('#', '');
+                showPage(hashPage || 'home', false);
+            });
+
+            const initialPage = window.location.hash.replace('#', '');
+            showPage(initialPage || 'home', false);
 
             // Smart Symptom Estimator + Labor & Travel Calculator
             const symptomInput = document.getElementById('symptom-input');
